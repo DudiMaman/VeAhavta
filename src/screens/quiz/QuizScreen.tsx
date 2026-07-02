@@ -196,8 +196,14 @@ const QuizScreen = ({ navigation }: Props) => {
   };
 
   const onContinue = () => {
-    if (step < TOTAL_STEPS - 1) setStep((s) => s + 1);
-    else navigation.navigate('Location');
+    if (step < TOTAL_STEPS - 1) {
+      setStep((s) => s + 1);
+    } else if (useUserStore.getState().onboardingCompleted) {
+      // Retake from Profile ("עריכת פרטים") — return there, not into onboarding.
+      navigation.goBack();
+    } else {
+      navigation.navigate('Location');
+    }
   };
 
   const { titleKey, subtitleKey } = STEP_TITLES[step];

@@ -4,7 +4,7 @@
  */
 import React from 'react';
 import Svg, { Defs, LinearGradient as SvgLinearGradient, Stop, Text as SvgText } from 'react-native-svg';
-import { fonts } from '../constants/theme';
+import { fonts, gradients } from '../constants/theme';
 
 interface GoldGradientTextProps {
   text: string;
@@ -27,10 +27,9 @@ export const GoldGradientText = ({
     <Svg width={estWidth} height={height}>
       <Defs>
         <SvgLinearGradient id="goldGrad" x1="0%" y1="0%" x2="30%" y2="100%">
-          <Stop offset="0" stopColor="#F3E3B4" />
-          <Stop offset="0.42" stopColor="#DDBE7B" />
-          <Stop offset="0.72" stopColor="#C2A15B" />
-          <Stop offset="1" stopColor="#A9873F" />
+          {gradients.goldWordmark.map((color, i) => (
+            <Stop key={color} offset={gradients.goldWordmarkLocations[i]} stopColor={color} />
+          ))}
         </SvgLinearGradient>
       </Defs>
       <SvgText

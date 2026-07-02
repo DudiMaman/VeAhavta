@@ -26,25 +26,19 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import type { RootStackParamList } from '../../navigation/types';
-import { colors, fonts, gradients, spacing } from '../../constants/theme';
+import { colors, fonts, gradients, spacing, rgba } from '../../constants/theme';
 import { Screen } from '../../components/Screen';
 import { PrimaryButton } from '../../components/PrimaryButton';
 import { GoldGradientText } from '../../components/GoldGradientText';
 import { CheckIcon, CloseIcon, StarOfDavidIcon } from '../../components/icons';
 import { subscriptionProvider } from '../../services/subscription';
-import { PLAN_PRICING, type SubscriptionPlan } from '../../stores/subscriptionStore';
+import { TRIAL_DAYS, PLAN_PRICING, type SubscriptionPlan } from '../../stores/subscriptionStore';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Paywall'>;
 
 /* ------------------------------------------------------------- palette --- */
 
 /** rgba() from a #RRGGBB theme hex — keeps color sources in theme.ts */
-const rgba = (hex: string, alpha: number) => {
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-  return `rgba(${r},${g},${b},${alpha})`;
-};
 
 /** Warm on-dark text tone — exact value from design 2j (rgba(250,248,244,…)); not yet a theme token */
 const WARM_WHITE = '#FAF8F4';
@@ -364,7 +358,7 @@ const PaywallScreen = ({ navigation }: Props) => {
             })}
             price={`${yearly.price.toFixed(2)} ${yearly.currency}`}
             per={t('paywall.perYear')}
-            badge={t('paywall.trialBadge')}
+            badge={t('paywall.trialBadge', { days: TRIAL_DAYS })}
             badgeFloat={badgeFloat}
           />
           <PlanCard
@@ -380,7 +374,7 @@ const PaywallScreen = ({ navigation }: Props) => {
         {/* --- footer: gold CTA + trial note + legal links --- */}
         <View style={styles.footer}>
           <PrimaryButton
-            title={t('paywall.startTrial')}
+            title={t('paywall.startTrial', { days: TRIAL_DAYS })}
             onPress={onStartTrial}
             variant="gold"
             loading={purchasing}

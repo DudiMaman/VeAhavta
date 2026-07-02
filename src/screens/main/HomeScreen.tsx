@@ -28,7 +28,7 @@ import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import type { MainTabsParamList, RootStackParamList } from '../../navigation/types';
-import { colors, fonts, gradients, radii, shadows, spacing } from '../../constants/theme';
+import { colors, fonts, gradients, radii, shadows, spacing, rgba } from '../../constants/theme';
 import { Screen } from '../../components/Screen';
 import { Card } from '../../components/Card';
 import {
@@ -42,7 +42,7 @@ import {
   SunIcon,
   type IconProps,
 } from '../../components/icons';
-import { useDayZmanim, useHebrewToday, useLocation, useShabbatInfo } from '../../hooks/useZmanim';
+import { useDayStamp, useDayZmanim, useHebrewToday, useLocation, useShabbatInfo } from '../../hooks/useZmanim';
 import { usePremiumGate } from '../../hooks/usePremiumGate';
 import { useSettingsStore } from '../../stores/settingsStore';
 import {
@@ -65,12 +65,6 @@ type Props = CompositeScreenProps<
 /* ------------------------------------------------------------- palette --- */
 
 /** rgba() from a #RRGGBB theme hex — keeps color sources in theme.ts */
-const rgba = (hex: string, alpha: number) => {
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-  return `rgba(${r},${g},${b},${alpha})`;
-};
 
 /** Warm on-dark text tone — exact value from design 2m (#FAF8F4); not yet a theme token */
 const WARM_WHITE = '#FAF8F4';
@@ -184,9 +178,13 @@ const HomeScreen = ({ navigation }: Props) => {
   const masterReminders = useSettingsStore((s) => s.masterRemindersEnabled);
   const reminders = useSettingsStore((s) => s.reminders);
 
-  const today = useMemo(() => new Date(), []);
-  const dailyItem = useMemo(() => getDailyItem(new Date()), []);
-  const tehillimPortion = useMemo(() => getDailyTehillimPortion(new Date()), []);
+  // Keyed on the day stamp so an app left open across midnight rolls over.
+  const dayStamp = useDayStamp();
+  /* eslint-disable react-hooks/exhaustive-deps -- dayStamp stands in for "today" */
+  const today = useMemo(() => new Date(), [dayStamp]);
+  const dailyItem = useMemo(() => getDailyItem(new Date()), [dayStamp]);
+  const tehillimPortion = useMemo(() => getDailyTehillimPortion(new Date()), [dayStamp]);
+  /* eslint-enable react-hooks/exhaustive-deps */
 
   /* --- next zman (falls back to tomorrow's first zman after tzeit) --- */
   const tomorrowFirst = useMemo(() => {
@@ -213,12 +211,21 @@ const HomeScreen = ({ navigation }: Props) => {
   const parashaName = useMemo(() => shabbat.parshaHe.replace(/^פרשת\s+/u, ''), [shabbat.parshaHe]);
 
   /* --- recommended prayers by the current halachic window --- */
-  // re-evaluates as useDayZmanim ticks (every 30s)
-  const windowNow = useMemo(
-    () => getCurrentPrayerWindow(location),
+  // Derived from the zmanim already computed by useDayZmanim (no second
+  // ComplexZmanimCalendar construction); re-evaluates as the hook ticks.
+  const windowNow: PrayerWindow = useMemo(() => {
+    const at = (key: ZmanKey) => day.zmanim.find((z) => z.key === key)?.date.getTime() ?? null;
+    const minchaGedola = at('minchaGedola');
+    const sunset = at('sunset');
+    const now = Date.now();
+    if (minchaGedola !== null && sunset !== null) {
+      if (now < minchaGedola) return 'shacharit';
+      if (now < sunset) return 'mincha';
+      return 'arvit';
+    }
+    return getCurrentPrayerWindow(location);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [location, day.minutesToNext]
-  );
+  }, [day.zmanim, day.minutesToNext, location]);
 
   const zmanTime = useCallback(
     (key: ZmanKey) => {
@@ -299,7 +306,10 @@ const HomeScreen = ({ navigation }: Props) => {
       icon: <BookIcon size={19} color={colors.blue700} strokeWidth={1.6} />,
       title: t(windowNow === 'arvit' ? 'prayers.bedtimeShema' : 'prayers.shema'),
       subtitle: getPrayer(shemaId)?.subtitleHe,
-      onPress: gate(() => navigation.navigate('PrayerReader', { prayerId: shemaId })),
+      // Kriyat Shema ('shema') is the free prayer — only gate premium ones.
+      onPress: getPrayer(shemaId)?.premium
+        ? gate(() => navigation.navigate('PrayerReader', { prayerId: shemaId }))
+        : () => navigation.navigate('PrayerReader', { prayerId: shemaId }),
     },
     {
       key: 'tehillim-daily',
@@ -556,7 +566,9 @@ const HomeScreen = ({ navigation }: Props) => {
         {/* ============================== daily moment — parchment (premium) ============================== */}
         <Animated.View style={[styles.section, rise(2)]}>
           <Pressable
-            onPress={gate(() => navigation.navigate('DailyContent'))}
+            // The DailyContent tab itself is reachable ungated (free teaser +
+            // lock CTA live inside the screen) — same behavior as the tab bar.
+            onPress={() => navigation.navigate('DailyContent')}
             accessibilityRole="button"
             style={({ pressed }) => [pressed && styles.pressedScale]}
           >

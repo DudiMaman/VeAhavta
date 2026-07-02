@@ -15,28 +15,29 @@ import type { RootStackParamList } from '../navigation/types';
 
 export function usePremiumGate() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const status = useSubscriptionStore((s) => s.status);
-  const trialEndsAt = useSubscriptionStore((s) => s.trialEndsAt);
+  // Single source of truth: the store's isPremium() (handles trial expiry,
+  // and later receipt/grace logic when a real provider replaces the mock).
+  const isPremium = useSubscriptionStore((s) => s.isPremium());
 
-  const isPremium =
-    status === 'monthly' ||
-    status === 'yearly' ||
-    (status === 'trial' && !!trialEndsAt && new Date(trialEndsAt).getTime() > Date.now());
+  /** The one paywall entry point — lock CTAs and gates all route through here */
+  const openPaywall = useCallback(() => {
+    navigation.navigate('Paywall');
+  }, [navigation]);
 
   const gate = useCallback(
     (action: () => void) => () => {
       if (isPremium) action();
-      else navigation.navigate('Paywall');
+      else openPaywall();
     },
-    [isPremium, navigation]
+    [isPremium, openPaywall]
   );
 
   /** Imperative variant: returns true if allowed, opens paywall otherwise */
   const requirePremium = useCallback(() => {
     if (isPremium) return true;
-    navigation.navigate('Paywall');
+    openPaywall();
     return false;
-  }, [isPremium, navigation]);
+  }, [isPremium, openPaywall]);
 
-  return { isPremium, gate, requirePremium };
+  return { isPremium, gate, requirePremium, openPaywall };
 }

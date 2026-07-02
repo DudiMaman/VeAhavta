@@ -148,8 +148,16 @@ const SignInScreen = ({ navigation }: Props) => {
     }
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     signIn(email.trim());
-    if (navigation.canGoBack()) navigation.goBack();
-    else navigation.reset({ index: 0, routes: [{ name: 'Main' }] });
+    const { onboardingCompleted, completeOnboarding } = useUserStore.getState();
+    if (onboardingCompleted && navigation.canGoBack()) {
+      // Re-authentication from Settings — return to where the user was.
+      navigation.goBack();
+    } else {
+      // A returning user signing in mid-onboarding skips the rest of the
+      // funnel: mark onboarding done and land on the app itself.
+      completeOnboarding();
+      navigation.reset({ index: 0, routes: [{ name: 'Main' }] });
+    }
   };
 
   return (

@@ -19,7 +19,7 @@ import { useTranslation } from 'react-i18next';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import type { RootStackParamList } from '../../navigation/types';
-import { colors, fonts, gradients, radii, spacing } from '../../constants/theme';
+import { colors, fonts, gradients, radii, spacing, rgba } from '../../constants/theme';
 import { Screen } from '../../components/Screen';
 import { Card } from '../../components/Card';
 import { ScreenHeader } from '../../components/ScreenHeader';
@@ -35,12 +35,6 @@ type Props = NativeStackScreenProps<RootStackParamList, 'PrayerReader'>;
 /* ------------------------------------------------------------- palette --- */
 
 /** rgba() from a #RRGGBB theme hex — keeps color sources in theme.ts */
-const rgba = (hex: string, alpha: number) => {
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-  return `rgba(${r},${g},${b},${alpha})`;
-};
 
 /* ------------------------------------------------------------ constants --- */
 
@@ -103,7 +97,7 @@ const EndOrnament = () => (
 
 const PrayerReaderScreen = ({ route, navigation }: Props) => {
   const { t } = useTranslation();
-  const { isPremium } = usePremiumGate();
+  const { isPremium, openPaywall } = usePremiumGate();
   const nusach = useUserStore((s) => s.nusach);
 
   const prayer = useMemo<Prayer | undefined>(
@@ -123,12 +117,17 @@ const PrayerReaderScreen = ({ route, navigation }: Props) => {
   const scrollY = useRef(new Animated.Value(0)).current;
   const [viewportH, setViewportH] = useState(0);
   const [contentH, setContentH] = useState(0);
-  const scrollable = Math.max(1, contentH - viewportH);
-  const barWidth = scrollY.interpolate({
-    inputRange: [0, scrollable],
-    outputRange: ['0%', '100%'],
-    extrapolate: 'clamp',
-  });
+  // Content shorter than the viewport (or not yet measured) has no scroll
+  // progress — a [0,1]px input range would flash the bar to 100% on any bounce.
+  const scrollable = contentH - viewportH;
+  const barWidth =
+    scrollable > 0
+      ? scrollY.interpolate({
+          inputRange: [0, scrollable],
+          outputRange: ['0%', '100%'],
+          extrapolate: 'clamp',
+        })
+      : 0;
 
   /* sections for the user's nusach */
   const sections = useMemo<PrayerSection[]>(
@@ -274,7 +273,7 @@ const PrayerReaderScreen = ({ route, navigation }: Props) => {
               title={t('paywall.upgrade')}
               variant="gold"
               height={50}
-              onPress={() => navigation.navigate('Paywall')}
+              onPress={openPaywall}
               style={styles.lockCta}
             />
           </Card>

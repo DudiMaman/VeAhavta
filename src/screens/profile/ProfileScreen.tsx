@@ -21,10 +21,11 @@ import { LinearGradient } from 'expo-linear-gradient';
 import * as Haptics from 'expo-haptics';
 import Svg, { Circle, Defs, Polygon, RadialGradient as SvgRadialGradient, Stop } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
+import { localeTag } from '../../services/hebcal';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import type { RootStackParamList } from '../../navigation/types';
-import { colors, fonts, gradients, radii, spacing } from '../../constants/theme';
+import { colors, fonts, gradients, radii, spacing, rgba } from '../../constants/theme';
 import { Screen } from '../../components/Screen';
 import { ScreenHeader } from '../../components/ScreenHeader';
 import { Card } from '../../components/Card';
@@ -53,12 +54,6 @@ type Props = NativeStackScreenProps<RootStackParamList, 'Profile'>;
 /* --------------------------------------------------------------- helpers --- */
 
 /** rgba() from a #RRGGBB theme hex — keeps color sources in theme.ts */
-const rgba = (hex: string, alpha: number) => {
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-  return `rgba(${r},${g},${b},${alpha})`;
-};
 
 /** Gold tint (spec): rgba(224,193,118,.3) → rgba(194,161,91,.14) */
 const GOLD_TINT = [rgba(colors.gold400, 0.3), rgba(colors.gold600, 0.14)] as const;
@@ -203,7 +198,7 @@ const JourneyRow = ({
 /* ---------------------------------------------------------------- screen --- */
 
 const ProfileScreen = ({ navigation }: Props) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const user = useUserStore((s) => s.user);
   const nusach = useUserStore((s) => s.nusach);
@@ -220,7 +215,7 @@ const ProfileScreen = ({ navigation }: Props) => {
   const memberSince = useMemo(() => {
     if (!user?.createdAt) return '—';
     try {
-      return new Intl.DateTimeFormat('he-IL', { month: 'long', year: 'numeric' }).format(
+      return new Intl.DateTimeFormat(localeTag(i18n.language), { month: 'long', year: 'numeric' }).format(
         new Date(user.createdAt)
       );
     } catch {

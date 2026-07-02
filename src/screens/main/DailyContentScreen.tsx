@@ -30,7 +30,7 @@ import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import type { MainTabsParamList, RootStackParamList } from '../../navigation/types';
-import { colors, fonts, gradients, radii, spacing } from '../../constants/theme';
+import { colors, fonts, gradients, radii, spacing, rgba } from '../../constants/theme';
 import { Screen } from '../../components/Screen';
 import { Card } from '../../components/Card';
 import {
@@ -45,7 +45,7 @@ import {
   SunIcon,
   type IconProps,
 } from '../../components/icons';
-import { useHebrewToday } from '../../hooks/useZmanim';
+import { useDayStamp, useHebrewToday } from '../../hooks/useZmanim';
 import { usePremiumGate } from '../../hooks/usePremiumGate';
 import { getDailyTehillimPortion } from '../../services/hebcal';
 import { getDailyItem, getWeeklyItems } from '../../content/dailyContent';
@@ -60,12 +60,6 @@ type Props = CompositeScreenProps<
 /* ------------------------------------------------------------- palette --- */
 
 /** rgba() from a #RRGGBB theme hex — keeps color sources in theme.ts */
-const rgba = (hex: string, alpha: number) => {
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-  return `rgba(${r},${g},${b},${alpha})`;
-};
 
 /** Warm on-dark text tone — exact value from design 2p (#FAF8F4); not yet a theme token */
 const WARM_WHITE = '#FAF8F4';
@@ -169,6 +163,7 @@ const WeeklyRow = ({
   index: number;
   gate: (action: () => void) => () => void;
 }) => {
+  const { t } = useTranslation();
   const [expanded, setExpanded] = useState(false);
   const v = useRef(new Animated.Value(0)).current;
 
@@ -212,7 +207,7 @@ const WeeklyRow = ({
             {item.title}
           </Text>
           <Text style={styles.rowSub} numberOfLines={1}>
-            {item.tag} · {readMinutes(item.body)} דק׳
+            {item.tag} · {t('content.readingMinutes', { count: readMinutes(item.body) })}
           </Text>
         </View>
         <Animated.View
@@ -247,9 +242,12 @@ const DailyContentScreen = ({ navigation }: Props) => {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const hebrewDate = useHebrewToday();
-  const { isPremium, gate } = usePremiumGate();
+  const { isPremium, gate, openPaywall } = usePremiumGate();
 
-  const today = useMemo(() => new Date(), []);
+  // Keyed on the day stamp so an app left open across midnight rolls over.
+  const dayStamp = useDayStamp();
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- dayStamp stands in for "today"
+  const today = useMemo(() => new Date(), [dayStamp]);
   const item = useMemo<DailyItem>(() => getDailyItem(today), [today]);
   const weekly = useMemo<DailyItem[]>(() => getWeeklyItems(today), [today]);
   const portion = useMemo(() => getDailyTehillimPortion(today), [today]);
@@ -268,7 +266,7 @@ const DailyContentScreen = ({ navigation }: Props) => {
     Share.share({ message: `${item.title}\n\n${item.body}` }).catch(() => undefined);
   };
 
-  const openPaywall = () => navigation.navigate('Paywall');
+  
 
   /* ------------------------------------------------- main parchment card --- */
 
@@ -422,8 +420,13 @@ const DailyContentScreen = ({ navigation }: Props) => {
               <BookIcon size={19} color={colors.gold500} strokeWidth={1.6} />
               <Text style={styles.darkTitle}>{t('content.dailyTehilim')}</Text>
               <Text style={styles.darkSub} numberOfLines={1}>
-                {t('content.chaptersRange', { from: hebrewChapterName(fromChapter), to: hebrewChapterName(toChapter) })} ·{' '}
-                {t('common.day')} {portion.day}
+                {fromChapter === toChapter
+                  ? t('tehilim.chapterN', { name: hebrewChapterName(fromChapter) })
+                  : t('content.chaptersRange', {
+                      from: hebrewChapterName(fromChapter),
+                      to: hebrewChapterName(toChapter),
+                    })}{' '}
+                · {t('common.day')} {portion.day}
               </Text>
               <View style={styles.progressTrack}>
                 <LinearGradient
@@ -441,7 +444,8 @@ const DailyContentScreen = ({ navigation }: Props) => {
 
             {/* light kriat-shema card */}
             <Pressable
-              onPress={gate(() => navigation.navigate('PrayerReader', { prayerId: 'shema' }))}
+              // Kriyat Shema is the free prayer — no paywall gate on it.
+              onPress={() => navigation.navigate('PrayerReader', { prayerId: 'shema' })}
               accessibilityRole="button"
               style={({ pressed }) => [styles.lightCardWrap, pressed && styles.pressedScale]}
             >

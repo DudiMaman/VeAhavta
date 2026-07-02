@@ -26,13 +26,13 @@ import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import type { MainTabsParamList, RootStackParamList } from '../../navigation/types';
-import { colors, fonts, gradients, radii, spacing } from '../../constants/theme';
+import { colors, fonts, gradients, radii, spacing, rgba } from '../../constants/theme';
 import { Screen } from '../../components/Screen';
 import { Card } from '../../components/Card';
 import { BookIcon, ClockIcon, MoonIcon, PinIcon, StarIcon } from '../../components/icons';
 import { useDayZmanim, useHebrewToday, useLocation } from '../../hooks/useZmanim';
 import { formatTime, getZmanimForDate, type Zman, type ZmanKey } from '../../services/zmanim';
-import { formatGregorianDate } from '../../services/hebcal';
+import { formatGregorianDate, localeTag } from '../../services/hebcal';
 
 type Props = CompositeScreenProps<
   BottomTabScreenProps<MainTabsParamList, 'Zmanim'>,
@@ -42,12 +42,6 @@ type Props = CompositeScreenProps<
 /* ------------------------------------------------------------- palette --- */
 
 /** rgba() from a #RRGGBB theme hex — keeps color sources in theme.ts */
-const rgba = (hex: string, alpha: number) => {
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-  return `rgba(${r},${g},${b},${alpha})`;
-};
 
 // Exact 2n value not covered by theme tokens:
 const SEGMENT_TRACK = '#EDE8DC'; // segmented-control warm track background
@@ -240,7 +234,7 @@ const ZmanimScreen = ({ navigation }: Props) => {
 
   /* ---- Intl formatters (weekday via he-IL for Hebrew) ---- */
   const { weekdayFmt, weekDateFmt } = useMemo(() => {
-    const locale = i18n.language === 'he' ? 'he-IL' : i18n.language;
+    const locale = localeTag(i18n.language);
     try {
       return {
         weekdayFmt: new Intl.DateTimeFormat(locale, { weekday: 'long' }),

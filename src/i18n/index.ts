@@ -1,5 +1,11 @@
 /**
  * i18n — i18next setup. Hebrew is the product default; ~20 more languages.
+ *
+ * Only the Hebrew bundle is materialized at startup — the other locale
+ * modules load lazily (require on first use) when the user switches, keeping
+ * ~300KB of translation objects off the cold-start path. Metro still bundles
+ * every locale (static require paths), so switching works offline.
+ *
  * Device-language detection drives the first-launch suggestion sheet
  * (see components/LanguageSuggestSheet).
  */
@@ -8,26 +14,6 @@ import { initReactI18next } from 'react-i18next';
 import { getLocales } from 'expo-localization';
 
 import he from './locales/he';
-import en from './locales/en';
-import es from './locales/es';
-import fr from './locales/fr';
-import de from './locales/de';
-import it from './locales/it';
-import pt from './locales/pt';
-import ru from './locales/ru';
-import uk from './locales/uk';
-import pl from './locales/pl';
-import nl from './locales/nl';
-import hu from './locales/hu';
-import ro from './locales/ro';
-import tr from './locales/tr';
-import ar from './locales/ar';
-import yi from './locales/yi';
-import el from './locales/el';
-import sv from './locales/sv';
-import zh from './locales/zh';
-import ja from './locales/ja';
-import ko from './locales/ko';
 
 export const DEFAULT_LANGUAGE = 'he';
 
@@ -40,36 +26,73 @@ export const SUPPORTED_LANGUAGES = [
 
 export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];
 
-const resources = {
-  he: { translation: he },
-  en: { translation: en },
-  es: { translation: es },
-  fr: { translation: fr },
-  de: { translation: de },
-  it: { translation: it },
-  pt: { translation: pt },
-  ru: { translation: ru },
-  uk: { translation: uk },
-  pl: { translation: pl },
-  nl: { translation: nl },
-  hu: { translation: hu },
-  ro: { translation: ro },
-  tr: { translation: tr },
-  ar: { translation: ar },
-  yi: { translation: yi },
-  el: { translation: el },
-  sv: { translation: sv },
-  zh: { translation: zh },
-  ja: { translation: ja },
-  ko: { translation: ko },
+/** Native display names — static so the picker never loads 20 bundles */
+const LANGUAGE_NATIVE_NAMES: Record<SupportedLanguage, string> = {
+  he: 'עברית',
+  en: 'English',
+  es: 'Español',
+  fr: 'Français',
+  de: 'Deutsch',
+  it: 'Italiano',
+  pt: 'Português',
+  ru: 'Русский',
+  uk: 'Українська',
+  pl: 'Polski',
+  nl: 'Nederlands',
+  hu: 'Magyar',
+  ro: 'Română',
+  tr: 'Türkçe',
+  ar: 'العربية',
+  yi: 'ייִדיש',
+  el: 'Ελληνικά',
+  sv: 'Svenska',
+  zh: '中文（简体）',
+  ja: '日本語',
+  ko: '한국어',
 };
+
+/** Lazy loaders — literal paths so Metro statically bundles each module */
+const LOCALE_LOADERS: Record<SupportedLanguage, () => { default: object }> = {
+  he: () => ({ default: he }),
+  en: () => require('./locales/en'),
+  es: () => require('./locales/es'),
+  fr: () => require('./locales/fr'),
+  de: () => require('./locales/de'),
+  it: () => require('./locales/it'),
+  pt: () => require('./locales/pt'),
+  ru: () => require('./locales/ru'),
+  uk: () => require('./locales/uk'),
+  pl: () => require('./locales/pl'),
+  nl: () => require('./locales/nl'),
+  hu: () => require('./locales/hu'),
+  ro: () => require('./locales/ro'),
+  tr: () => require('./locales/tr'),
+  ar: () => require('./locales/ar'),
+  yi: () => require('./locales/yi'),
+  el: () => require('./locales/el'),
+  sv: () => require('./locales/sv'),
+  zh: () => require('./locales/zh'),
+  ja: () => require('./locales/ja'),
+  ko: () => require('./locales/ko'),
+};
+
+function isSupported(code: string): code is SupportedLanguage {
+  return (SUPPORTED_LANGUAGES as readonly string[]).includes(code);
+}
+
+/** Materialize + register a locale bundle (no-op when already loaded) */
+export function ensureLanguageLoaded(language: string): void {
+  if (!isSupported(language) || i18n.hasResourceBundle(language, 'translation')) return;
+  const bundle = LOCALE_LOADERS[language]().default;
+  i18n.addResourceBundle(language, 'translation', bundle);
+}
 
 /** Device language if we support it, else null */
 export function getSupportedDeviceLanguage(): SupportedLanguage | null {
   const locales = getLocales();
   for (const l of locales) {
     const code = (l.languageCode ?? '').toLowerCase();
-    if ((SUPPORTED_LANGUAGES as readonly string[]).includes(code)) return code as SupportedLanguage;
+    if (isSupported(code)) return code;
   }
   return null;
 }
@@ -80,12 +103,11 @@ export function isRTL(language: string): boolean {
 
 /** Native display name of a language (for the picker + suggestion sheet) */
 export function languageDisplayName(code: string): string {
-  const res = (resources as Record<string, { translation: { languageName?: string } }>)[code];
-  return res?.translation?.languageName ?? code;
+  return isSupported(code) ? LANGUAGE_NATIVE_NAMES[code] : code;
 }
 
 i18n.use(initReactI18next).init({
-  resources,
+  resources: { he: { translation: he } },
   lng: DEFAULT_LANGUAGE,
   fallbackLng: DEFAULT_LANGUAGE,
   interpolation: { escapeValue: false },

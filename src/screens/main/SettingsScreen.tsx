@@ -30,7 +30,7 @@ import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import type { MainTabsParamList, RootStackParamList } from '../../navigation/types';
-import { colors, fonts, gradients, radii, spacing } from '../../constants/theme';
+import { colors, fonts, gradients, radii, spacing, rgba } from '../../constants/theme';
 import { Screen } from '../../components/Screen';
 import { Card } from '../../components/Card';
 import {
@@ -61,12 +61,6 @@ type Props = CompositeScreenProps<
 /* ------------------------------------------------------------- palette --- */
 
 /** rgba() from a #RRGGBB theme hex — keeps color sources in theme.ts */
-const rgba = (hex: string, alpha: number) => {
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-  return `rgba(${r},${g},${b},${alpha})`;
-};
 
 /** Gold tint pill/badge: rgba(224,193,118,.3) → rgba(194,161,91,.14) (spec Gold Tint) */
 const GOLD_TINT = [rgba(colors.gold400, 0.3), rgba(colors.gold600, 0.14)] as const;
@@ -214,7 +208,7 @@ const SettingsRow = ({
 const SettingsScreen = ({ navigation }: Props) => {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const { isPremium, gate } = usePremiumGate();
+  const { isPremium, gate, openPaywall } = usePremiumGate();
 
   const user = useUserStore((s) => s.user);
   const nusach = useUserStore((s) => s.nusach);
@@ -324,7 +318,7 @@ const SettingsScreen = ({ navigation }: Props) => {
                     <Text style={styles.freePillText}>{t('settings.freeBadge')}</Text>
                   </View>
                   <Pressable
-                    onPress={() => navigation.navigate('Paywall')}
+                    onPress={openPaywall}
                     hitSlop={6}
                     accessibilityRole="button"
                     accessibilityLabel={t('paywall.upgrade')}

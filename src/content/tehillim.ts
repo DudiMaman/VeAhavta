@@ -5,17 +5,31 @@
  */
 
 import type { TehillimChapter } from './types';
-import tehillimData from './tehillim.json';
+
+/**
+ * The ~320KB JSON is materialized lazily on first read, keeping the psalms
+ * text off the cold-start critical path (Metro still bundles it).
+ */
+let cache: TehillimChapter[] | null = null;
 
 /** All 150 chapters, ordered 1..150. */
-export const TEHILLIM: TehillimChapter[] = tehillimData as TehillimChapter[];
+export function getAllTehillim(): TehillimChapter[] {
+  if (!cache) {
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    cache = require('./tehillim.json') as TehillimChapter[];
+  }
+  return cache;
+}
+
+export const TEHILLIM_CHAPTER_COUNT = 150;
 
 /** Returns chapter n (1–150), or undefined when out of range. */
 export function getTehillimChapter(n: number): TehillimChapter | undefined {
-  if (!Number.isInteger(n) || n < 1 || n > TEHILLIM.length) {
+  const all = getAllTehillim();
+  if (!Number.isInteger(n) || n < 1 || n > all.length) {
     return undefined;
   }
-  return TEHILLIM[n - 1];
+  return all[n - 1];
 }
 
 const GERESH = '׳'; // ׳

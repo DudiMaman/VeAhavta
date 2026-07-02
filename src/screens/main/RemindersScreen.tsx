@@ -25,7 +25,7 @@ import { useTranslation } from 'react-i18next';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import type { RootStackParamList } from '../../navigation/types';
-import { colors, fonts, gradients, radii, spacing } from '../../constants/theme';
+import { colors, fonts, gradients, radii, spacing, rgba } from '../../constants/theme';
 import { Screen } from '../../components/Screen';
 import { ScreenHeader } from '../../components/ScreenHeader';
 import { Card } from '../../components/Card';
@@ -55,12 +55,6 @@ type Props = NativeStackScreenProps<RootStackParamList, 'Reminders'>;
 /* --------------------------------------------------------------- helpers --- */
 
 /** rgba() from a #RRGGBB theme hex — keeps color sources in theme.ts */
-const rgba = (hex: string, alpha: number) => {
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-  return `rgba(${r},${g},${b},${alpha})`;
-};
 
 /** Warm on-dark text tone — exact value from design 2q (#FAF8F4); not yet a theme token */
 const WARM_WHITE = '#FAF8F4';
@@ -138,7 +132,7 @@ const GROUPS: GroupSpec[] = [
 
 const RemindersScreen = ({ navigation }: Props) => {
   const { t } = useTranslation();
-  const { isPremium } = usePremiumGate();
+  const { isPremium, openPaywall } = usePremiumGate();
   const location = useLocation();
 
   const masterEnabled = useSettingsStore((s) => s.masterRemindersEnabled);
@@ -247,7 +241,7 @@ const RemindersScreen = ({ navigation }: Props) => {
           <PrimaryButton
             title={t('paywall.upgrade')}
             variant="gold"
-            onPress={() => navigation.navigate('Paywall')}
+            onPress={openPaywall}
             style={styles.lockButton}
           />
         </View>

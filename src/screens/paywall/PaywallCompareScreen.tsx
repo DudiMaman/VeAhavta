@@ -23,24 +23,19 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import type { RootStackParamList } from '../../navigation/types';
-import { colors, fonts, spacing } from '../../constants/theme';
+import { colors, fonts, spacing, rgba } from '../../constants/theme';
 import { Screen } from '../../components/Screen';
 import { Card } from '../../components/Card';
 import { PrimaryButton } from '../../components/PrimaryButton';
 import { CheckIcon, CloseIcon, StarOfDavidIcon } from '../../components/icons';
 import { subscriptionProvider } from '../../services/subscription';
+import { TRIAL_DAYS } from '../../stores/subscriptionStore';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'PaywallCompare'>;
 
 /* ------------------------------------------------------------- palette --- */
 
 /** rgba() from a #RRGGBB theme hex — keeps color sources in theme.ts */
-const rgba = (hex: string, alpha: number) => {
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-  return `rgba(${r},${g},${b},${alpha})`;
-};
 
 // Exact 2k values not yet covered by theme tokens:
 const TABLE_HEADER_TOP = '#FAF8F4'; // header row gradient top
@@ -221,7 +216,7 @@ const PaywallCompareScreen = ({ navigation }: Props) => {
           >
             <SparkleFilledIcon />
           </Animated.View>
-          <Text style={styles.bannerText}>{t('paywall.trialBanner')}</Text>
+          <Text style={styles.bannerText}>{t('paywall.trialBanner', { days: TRIAL_DAYS })}</Text>
         </View>
 
         {/* --- footer: blue CTA + ghost link --- */}

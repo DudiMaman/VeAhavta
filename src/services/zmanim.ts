@@ -3,6 +3,7 @@
  * Pure functions: (location, date) → ordered list of zmanim for the day.
  */
 import { ComplexZmanimCalendar, GeoLocation } from 'kosher-zmanim';
+import { DateTime } from 'luxon';
 import type { CityLocation } from '../stores/userStore';
 
 export type ZmanKey =
@@ -59,7 +60,10 @@ function toJsDate(d: unknown): Date | null {
 export function getZmanimForDate(location: CityLocation, date: Date): Zman[] {
   const geo = new GeoLocation(location.name, location.latitude, location.longitude, 0, location.timezone);
   const cal = new ComplexZmanimCalendar(geo);
-  cal.setDate(date);
+  // A plain JS Date is interpreted in the DEVICE zone by kosher-zmanim, which
+  // shifts the computed calendar day when the device and the selected city are
+  // on different sides of midnight — anchor the civil date to the city's zone.
+  cal.setDate(DateTime.fromJSDate(date, { zone: location.timezone }).startOf('day'));
 
   const raw: Record<ZmanKey, Date | null> = {
     alot: toJsDate(cal.getAlosHashachar()),
@@ -92,7 +96,7 @@ export function getDayZmanim(location: CityLocation, date: Date, now: Date = new
 export function getCandleLighting(location: CityLocation, date: Date): Date | null {
   const geo = new GeoLocation(location.name, location.latitude, location.longitude, 0, location.timezone);
   const cal = new ComplexZmanimCalendar(geo);
-  cal.setDate(date);
+  cal.setDate(DateTime.fromJSDate(date, { zone: location.timezone }).startOf('day'));
   cal.setCandleLightingOffset(location.candleOffset);
   return toJsDate(cal.getCandleLighting());
 }

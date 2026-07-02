@@ -23,6 +23,7 @@
     "expo-updates": "~57.0.5",
     "i18next": "^26.3.4",
     "kosher-zmanim": "^0.9.0",
+    "luxon": "^3.7.2",
     "react": "19.2.3",
     "react-i18next": "^17.0.8",
     "react-native": "0.86.0",
@@ -32,6 +33,7 @@
     "zustand": "^5.0.14"
   },
   "devDependencies": {
+    "@types/luxon": "^3.7.2",
     "@types/react": "~19.2.2",
     "typescript": "~6.0.3"
   },

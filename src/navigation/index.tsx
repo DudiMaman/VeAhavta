@@ -38,7 +38,10 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 const Tabs = createBottomTabNavigator<MainTabsParamList>();
 
 const MainTabs = () => (
-  <Tabs.Navigator screenOptions={{ headerShown: false }} tabBar={(props) => <TabBar {...props} />}>
+  <Tabs.Navigator
+    screenOptions={{ headerShown: false, freezeOnBlur: true }}
+    tabBar={(props) => <TabBar {...props} />}
+  >
     <Tabs.Screen name="Home" component={HomeScreen} />
     <Tabs.Screen name="Zmanim" component={ZmanimScreen} />
     <Tabs.Screen name="Shabbat" component={ShabbatScreen} />
@@ -63,7 +66,9 @@ export const AppNavigator = () => (
   <NavigationContainer theme={navTheme}>
     <Stack.Navigator
       initialRouteName="Splash"
-      screenOptions={{ headerShown: false, animation: 'slide_from_left' }}
+      // 'default' uses the native platform push transition, which is
+      // direction-aware (slides from the correct side in both RTL and LTR).
+      screenOptions={{ headerShown: false, animation: 'default', freezeOnBlur: true }}
     >
       <Stack.Screen name="Splash" component={SplashScreen} options={{ animation: 'fade' }} />
       <Stack.Screen name="Onboarding" component={OnboardingScreen} options={{ animation: 'fade' }} />

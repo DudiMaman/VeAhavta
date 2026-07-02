@@ -4,7 +4,7 @@
  * Multi-select uses a square 7px-radius checkbox instead of the circle.
  */
 import React from 'react';
-import { Pressable, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import { I18nManager, Pressable, StyleSheet, Text, View, ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { colors, fonts, gradients, radii, shadows } from '../constants/theme';
 import { CheckIcon } from './icons';
@@ -89,13 +89,13 @@ const styles = StyleSheet.create({
     fontFamily: fonts.heeboSemi,
     fontSize: 15.5,
     color: colors.ink,
-    textAlign: 'right',
+    textAlign: I18nManager.isRTL ? 'right' : 'left',
   },
   sublabel: {
     fontFamily: fonts.heebo,
     fontSize: 12.5,
     color: colors.muted2,
-    textAlign: 'right',
+    textAlign: I18nManager.isRTL ? 'right' : 'left',
   },
   checkCircle: {
     width: 22,

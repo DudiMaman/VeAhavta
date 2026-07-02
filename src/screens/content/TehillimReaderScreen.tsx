@@ -20,7 +20,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import type { RootStackParamList } from '../../navigation/types';
-import { colors, fonts, spacing } from '../../constants/theme';
+import { colors, fonts, spacing, rgba } from '../../constants/theme';
 import { Screen } from '../../components/Screen';
 import { ScreenHeader } from '../../components/ScreenHeader';
 import { Card } from '../../components/Card';
@@ -34,12 +34,6 @@ type Props = NativeStackScreenProps<RootStackParamList, 'TehillimReader'>;
 /* ------------------------------------------------------------ constants --- */
 
 /** rgba() from a #RRGGBB theme hex — keeps color sources in theme.ts */
-const rgba = (hex: string, alpha: number) => {
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-  return `rgba(${r},${g},${b},${alpha})`;
-};
 
 const MIN_CHAPTER = 1;
 const MAX_CHAPTER = 150;
@@ -53,26 +47,8 @@ const LINE_HEIGHT_RATIO = 2.05;
 
 /* -------------------------------------------------------------- gematria --- */
 
-const ONES = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'] as const;
-const TENS = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'] as const;
-const HUNDREDS = ['', 'ק', 'ר', 'ש', 'ת'] as const;
-
-/**
- * Hebrew numeral for verse numbers (1..176 — chapter קי״ט is the longest).
- * Handles the ט״ו/ט״ז exceptions and geresh/gershayim punctuation.
- */
-const verseNumeral = (n: number): string => {
-  let v = n;
-  let s = '';
-  const hundreds = Math.floor(v / 100);
-  if (hundreds > 0 && hundreds < HUNDREDS.length) s += HUNDREDS[hundreds];
-  v %= 100;
-  if (v === 15) s += 'טו';
-  else if (v === 16) s += 'טז';
-  else s += TENS[Math.floor(v / 10)] + ONES[v % 10];
-  if (s.length === 0) return String(n);
-  return s.length === 1 ? `${s}׳` : `${s.slice(0, -1)}״${s.slice(-1)}`;
-};
+// Verse numerals share the chapter-label gematria (handles 1–999 incl. ט״ו/ט״ז).
+const verseNumeral = hebrewChapterName;
 
 /* ------------------------------------------------- local decorative bits --- */
 
@@ -105,7 +81,7 @@ const RiseIn = ({ delay, children }: { delay: number; children: React.ReactNode 
 const TehillimReaderScreen = ({ route, navigation }: Props) => {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const { isPremium } = usePremiumGate();
+  const { isPremium, openPaywall } = usePremiumGate();
 
   const chapter = Math.min(Math.max(route.params.chapter, MIN_CHAPTER), MAX_CHAPTER);
   const data = useMemo(() => getTehillimChapter(chapter), [chapter]);
@@ -151,7 +127,7 @@ const TehillimReaderScreen = ({ route, navigation }: Props) => {
           <PrimaryButton
             title={t('paywall.upgrade')}
             variant="gold"
-            onPress={() => navigation.navigate('Paywall')}
+            onPress={openPaywall}
             style={styles.lockCta}
           />
         </View>

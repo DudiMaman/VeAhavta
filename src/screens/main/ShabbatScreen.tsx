@@ -28,14 +28,14 @@ import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import type { MainTabsParamList, RootStackParamList } from '../../navigation/types';
-import { colors, fonts, gradients, radii, spacing } from '../../constants/theme';
+import { colors, fonts, gradients, radii, spacing, rgba } from '../../constants/theme';
 import { Screen } from '../../components/Screen';
 import { ChevronDownIcon, type IconProps } from '../../components/icons';
 import { useLocation, useShabbatInfo } from '../../hooks/useZmanim';
 import { usePremiumGate } from '../../hooks/usePremiumGate';
 import { useSettingsStore } from '../../stores/settingsStore';
 import { formatTime, getZmanimForDate } from '../../services/zmanim';
-import { formatGregorianDate, getUpcomingHolidays, type HolidayItem } from '../../services/hebcal';
+import { formatGregorianDate, getUpcomingHolidays, localeTag, type HolidayItem } from '../../services/hebcal';
 import { getSeasonalCustoms } from '../../content/dailyContent';
 
 type Props = CompositeScreenProps<
@@ -46,12 +46,6 @@ type Props = CompositeScreenProps<
 /* -------------------------------------------------------------- palette --- */
 
 /** rgba() from a #RRGGBB theme hex — keeps color sources in theme.ts */
-const rgba = (hex: string, alpha: number) => {
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-  return `rgba(${r},${g},${b},${alpha})`;
-};
 
 /** Warm on-dark text tone — exact value from design 2o (#FAF8F4); not a theme token */
 const WARM_WHITE = '#FAF8F4';
@@ -249,7 +243,7 @@ const ShabbatScreen = ({ navigation }: Props) => {
   /** "3–4 ביולי" — gregorian Friday–Saturday range */
   const gregorianRange = useMemo(() => {
     try {
-      const fmt = new Intl.DateTimeFormat(language === 'he' ? 'he-IL' : language, {
+      const fmt = new Intl.DateTimeFormat(localeTag(language), {
         day: 'numeric',
         month: 'long',
       });
@@ -265,7 +259,7 @@ const ShabbatScreen = ({ navigation }: Props) => {
   const monthShort = useCallback(
     (date: Date) => {
       try {
-        return new Intl.DateTimeFormat(language === 'he' ? 'he-IL' : language, { month: 'short' }).format(date);
+        return new Intl.DateTimeFormat(localeTag(language), { month: 'short' }).format(date);
       } catch {
         return `${date.getMonth() + 1}`;
       }

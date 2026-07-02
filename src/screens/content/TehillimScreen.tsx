@@ -10,8 +10,8 @@
  * chapters render as blue-gradient chips with white text. Sections rise in
  * staggered (0.6s / 0.08s). All chips memoized for perf (150 items).
  */
-import React, { memo, useCallback, useEffect, useMemo, useRef } from 'react';
-import { Animated, Easing, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Animated, Easing, InteractionManager, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as Haptics from 'expo-haptics';
 import Svg, { Circle, Defs, RadialGradient as SvgRadialGradient, Stop } from 'react-native-svg';
@@ -19,7 +19,7 @@ import { useTranslation } from 'react-i18next';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import type { RootStackParamList } from '../../navigation/types';
-import { colors, fonts, gradients, radii, spacing } from '../../constants/theme';
+import { colors, fonts, gradients, radii, spacing, rgba } from '../../constants/theme';
 import { Screen } from '../../components/Screen';
 import { ScreenHeader } from '../../components/ScreenHeader';
 import { PrimaryButton } from '../../components/PrimaryButton';
@@ -32,12 +32,6 @@ type Props = NativeStackScreenProps<RootStackParamList, 'Tehillim'>;
 /* ------------------------------------------------------------- palette --- */
 
 /** rgba() from a #RRGGBB theme hex — keeps color sources in theme.ts */
-const rgba = (hex: string, alpha: number) => {
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-  return `rgba(${r},${g},${b},${alpha})`;
-};
 
 /** Warm on-dark text tone — exact value from design 2o/2p (#FAF8F4); not yet a theme token */
 const WARM_WHITE = '#FAF8F4';
@@ -254,6 +248,13 @@ const TehillimScreen = ({ navigation }: Props) => {
   const portion = useMemo(() => getDailyTehillimPortion(new Date()), []);
   const [portionFrom, portionTo] = portion.chapters;
 
+  // Books 2-5 mount only after the push transition finishes (perf).
+  const [booksReady, setBooksReady] = useState(false);
+  useEffect(() => {
+    const task = InteractionManager.runAfterInteractions(() => setBooksReady(true));
+    return () => task.cancel();
+  }, []);
+
   const openChapter = useCallback(
     (n: number) => {
       Haptics.selectionAsync();
@@ -290,10 +291,12 @@ const TehillimScreen = ({ navigation }: Props) => {
               <View style={styles.heroTexts}>
                 <Text style={styles.heroLabel}>{t('tehilim.dailyPortion')}</Text>
                 <Text style={styles.heroRange}>
-                  {t('content.chaptersRange', {
-                    from: hebrewChapterName(portionFrom),
-                    to: hebrewChapterName(portionTo),
-                  })}
+                  {portionFrom === portionTo
+                    ? t('tehilim.chapterN', { name: hebrewChapterName(portionFrom) })
+                    : t('content.chaptersRange', {
+                        from: hebrewChapterName(portionFrom),
+                        to: hebrewChapterName(portionTo),
+                      })}
                 </Text>
                 <Text style={styles.heroNote}>{t('tehilim.byMonth')}</Text>
               </View>
@@ -315,8 +318,9 @@ const TehillimScreen = ({ navigation }: Props) => {
           </View>
         </RiseIn>
 
-        {/* --- five books, chapter chip grids --- */}
-        {BOOKS.map((b, i) => (
+        {/* --- five books, chapter chip grids (books 2-5 mount after the
+             push transition settles — 150 chips are too heavy for one pass) --- */}
+        {(booksReady ? BOOKS : BOOKS.slice(0, 1)).map((b, i) => (
           <RiseIn key={b.from} delay={140 + i * 80}>
             <BookSection
               index={i}

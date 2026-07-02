@@ -3,11 +3,11 @@
  * Frank Ruhl title, optional trailing element.
  */
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { I18nManager, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, fonts, spacing } from '../constants/theme';
-import { ChevronRightIcon } from './icons';
+import { ChevronLeftIcon, ChevronRightIcon } from './icons';
 
 interface ScreenHeaderProps {
   title: string;
@@ -19,6 +19,9 @@ interface ScreenHeaderProps {
 export const ScreenHeader = ({ title, subtitle, trailing, onBack }: ScreenHeaderProps) => {
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
+  // Back must point toward the pop direction: right in RTL, left in LTR.
+  const BackChevron = I18nManager.isRTL ? ChevronRightIcon : ChevronLeftIcon;
+  const textAlign = I18nManager.isRTL ? ('right' as const) : ('left' as const);
 
   return (
     <View style={[styles.container, { paddingTop: Math.max(insets.top, 18) + 8 }]}>
@@ -28,11 +31,11 @@ export const ScreenHeader = ({ title, subtitle, trailing, onBack }: ScreenHeader
           style={({ pressed }) => [styles.backBtn, pressed && { opacity: 0.7 }]}
           hitSlop={10}
         >
-          <ChevronRightIcon size={22} color={colors.ink} />
+          <BackChevron size={22} color={colors.ink} />
         </Pressable>
         <View style={styles.titles}>
-          <Text style={styles.title}>{title}</Text>
-          {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
+          <Text style={[styles.title, { textAlign }]}>{title}</Text>
+          {subtitle ? <Text style={[styles.subtitle, { textAlign }]}>{subtitle}</Text> : null}
         </View>
         <View style={styles.trailing}>{trailing}</View>
       </View>

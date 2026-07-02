@@ -77,7 +77,7 @@ export function getShabbatInfo(loc: CityLocation, from: Date = new Date()): Shab
     end: saturday,
     location: hebcalLocation(loc),
     candlelighting: true,
-    havdalahMins: 0, // 0 → tzeit-based havdalah (8.5°)
+    havdalahDeg: 8.5, // tzeit-based havdalah (havdalahMins: 0 would SUPPRESS the event)
     il,
   });
 
@@ -151,9 +151,14 @@ export function getDailyTehillimPortion(date: Date = new Date()): { day: number;
   return { day: dayOfMonth, chapters: MONTHLY_SPLIT[dayOfMonth - 1] };
 }
 
+/** BCP-47 tag for Intl from an app language code — the single mapping point */
+export function localeTag(language: string): string {
+  return language === 'he' ? 'he-IL' : language;
+}
+
 export function formatGregorianDate(date: Date, language: string): string {
   try {
-    return new Intl.DateTimeFormat(language === 'he' ? 'he-IL' : language, {
+    return new Intl.DateTimeFormat(localeTag(language), {
       weekday: 'long',
       day: 'numeric',
       month: 'long',

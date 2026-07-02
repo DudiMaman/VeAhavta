@@ -22,7 +22,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import type { RootStackParamList } from '../../navigation/types';
-import { colors, fonts, gradients, radii, spacing } from '../../constants/theme';
+import { colors, fonts, gradients, radii, spacing, rgba } from '../../constants/theme';
 import { Screen } from '../../components/Screen';
 import { Card } from '../../components/Card';
 import { ScreenHeader } from '../../components/ScreenHeader';
@@ -43,12 +43,6 @@ type Props = NativeStackScreenProps<RootStackParamList, 'MitzvaDetail'>;
 /* ------------------------------------------------------------- palette --- */
 
 /** rgba() from a #RRGGBB theme hex — keeps color sources in theme.ts */
-const rgba = (hex: string, alpha: number) => {
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-  return `rgba(${r},${g},${b},${alpha})`;
-};
 
 /** Mid gold of the 2p glow spots — radial rgba(210,178,108,…); matches gradients.ctaGold[1] */
 const GLOW_GOLD = gradients.ctaGold[1];
@@ -139,7 +133,7 @@ const RiseIn = ({ delay, children }: { delay: number; children: React.ReactNode 
 const MitzvaDetailScreen = ({ route, navigation }: Props) => {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const { isPremium } = usePremiumGate();
+  const { isPremium, openPaywall } = usePremiumGate();
 
   const { categoryId, itemId } = route.params;
   const category = useMemo(() => getCategory(categoryId), [categoryId]);
@@ -263,7 +257,7 @@ const MitzvaDetailScreen = ({ route, navigation }: Props) => {
                 title={t('paywall.upgrade')}
                 variant="gold"
                 height={50}
-                onPress={() => navigation.navigate('Paywall')}
+                onPress={openPaywall}
                 style={styles.lockCta}
               />
             </Card>

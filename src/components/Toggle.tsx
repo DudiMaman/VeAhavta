@@ -26,7 +26,10 @@ export const Toggle = ({ value, onChange, variant = 'blue', disabled = false }: 
     Animated.timing(anim, { toValue: value ? 1 : 0, duration: 180, useNativeDriver: false }).start();
   }, [value, anim]);
 
-  // RTL: knob rests on the right when off, slides left when on
+  // The knob is absolutely positioned with PHYSICAL right/left offsets, so the
+  // geometry is identical under forced RTL and LTR (Yoga only flips logical
+  // start/end and flex alignment — never transforms): rests at the physical
+  // right when off, slides to the physical left when on.
   const translateX = anim.interpolate({ inputRange: [0, 1], outputRange: [0, -(TRACK_W - KNOB - PAD * 2)] });
   const activeOpacity = anim.interpolate({ inputRange: [0, 1], outputRange: [0, 1] });
 
@@ -55,16 +58,16 @@ const styles = StyleSheet.create({
     height: TRACK_H,
     borderRadius: 99,
     backgroundColor: colors.toggleOff,
-    justifyContent: 'center',
-    alignItems: 'flex-end',
-    paddingHorizontal: PAD,
   },
   knob: {
+    position: 'absolute',
+    top: PAD,
+    right: PAD,
     width: KNOB,
     height: KNOB,
     borderRadius: KNOB / 2,
     backgroundColor: colors.white,
-    shadowColor: '#0F2A4A',
+    shadowColor: colors.blue700,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.2,
     shadowRadius: 3,
