@@ -287,7 +287,7 @@ const DailyContentScreen = ({ navigation }: Props) => {
           />
           <Text style={styles.tagText}>{item.tag}</Text>
         </View>
-        <Text style={styles.readTime}>{readMinutes(item.body)} דק׳ קריאה</Text>
+        <Text style={styles.readTime}>{t('content.readingMinutes', { count: readMinutes(item.body) })}</Text>
       </View>
 
       <Text style={styles.mainTitle}>{item.title}</Text>
