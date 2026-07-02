@@ -1,22 +1,35 @@
 {
   "expo": {
-    "name": "ואהבת",
+    "name": "וְאָהַבְתָ",
     "slug": "veahavta",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "primaryColor": "#0F2A4A",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "app.veahavta.mobile",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "המיקום משמש לחישוב זמני היום ההלכתיים המדויקים עבורך",
+        "CFBundleAllowMixedLocalizations": true
+      }
     },
     "android": {
+      "package": "app.veahavta.mobile",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0C2340",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "POST_NOTIFICATIONS",
+        "SCHEDULE_EXACT_ALARM"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -24,7 +37,26 @@
     "plugins": [
       "expo-localization",
       "expo-font",
-      "expo-splash-screen"
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0C2340",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#0F2A4A"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "המיקום משמש לחישוב זמני היום ההלכתיים המדויקים עבורך"
+        }
+      ]
     ]
   }
 }

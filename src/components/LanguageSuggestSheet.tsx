@@ -95,7 +95,11 @@ export const LanguageSuggestSheet = () => {
 
 const styles = StyleSheet.create({
   backdrop: {
-    ...StyleSheet.absoluteFillObject,
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
     backgroundColor: 'rgba(8,23,41,0.45)',
   },
   sheet: {

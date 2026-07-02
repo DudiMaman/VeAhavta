@@ -55,6 +55,12 @@ export default {
     journeyCity: 'ירושלים',
     journeyLevel: 'מסורתי',
     journeyReminders: '5 תזכורות פעילות',
+    journeyLevelLabel: 'חיבור למסורת',
+    readingTime: '2 דק׳ קריאה',
+    halachaCardTitle: 'ברכות השחר — להתחיל את היום בתודה',
+    customOfDay: 'מנהג היום',
+    dailyTehilimChip: 'תהילים היומי',
+    builtForYou: 'נבנה במיוחד עבורך',
   },
 
   quiz: {
@@ -88,6 +94,7 @@ export default {
     connConnectingSub: 'רוצה להחזיר את היהדות לחיים שלי',
     connCurious: 'סקרן ולומד',
     connCuriousSub: 'מתחיל את הדרך ורוצה ללמוד עוד',
+    finishCta: 'סיום ההתאמה',
   },
 
   paywall: {
@@ -103,6 +110,8 @@ export default {
     perMonth: '/ חודש',
     trialBadge: '3 ימי ניסיון חינם',
     yearlyDetail: 'רק {{perMonth}} ₪ לחודש · חיסכון של {{savings}}%',
+    monthlyDetail: 'גמיש, ללא התחייבות',
+    compareLink: 'השוואת מסלולים',
     startTrial: 'התחל 3 ימים בחינם',
     trialNote: 'ללא חיוב עד תום תקופת הניסיון · ביטול בכל עת',
     terms: 'תנאי שימוש',
@@ -135,6 +144,7 @@ export default {
     subtitle: 'כדי שנחשב עבורך זמנים מדויקים',
     autoDetect: 'אתר אותי אוטומטית',
     searchPlaceholder: 'חפש עיר...',
+    orChooseCity: 'או בחר עיר',
     denied: 'לא ניתנה הרשאת מיקום — בחר עיר מהרשימה',
     error: 'איתור המיקום נכשל — בחר עיר מהרשימה',
   },
@@ -189,6 +199,8 @@ export default {
     myReminders: 'התזכורות שלי',
     readNow: 'לקריאה',
     active: 'פעילות',
+    activeReminders: '{{count}} תזכורות פעילות',
+    readingTime: '2 דק׳ קריאה',
   },
 
   zmanim: {
@@ -210,6 +222,7 @@ export default {
 
   shabbat: {
     title: 'שבת וחגים',
+    subtitle: 'השבת הקרובה ומועדי התקופה',
     candleLighting: 'הדלקת נרות',
     shabbatStart: 'כניסת שבת',
     shabbatEnd: 'יציאת שבת',
@@ -224,6 +237,9 @@ export default {
 
   content: {
     title: 'תוכן יומי',
+    subtitle: 'רגע של לימוד',
+    readMore: 'להמשך קריאה',
+    readingMinutes: '{{count}} דק׳ קריאה',
     dailyHalacha: 'הלכה יומית',
     dailyTehilim: 'תהילים יומי',
     kriatShema: 'קריאת שמע',
@@ -248,6 +264,8 @@ export default {
     morningBlessings: 'ברכות השחר',
     modeAni: 'מודה אני',
     recommended: 'מומלץ עכשיו',
+    allPrayers: 'כל התפילות',
+    notFound: 'התפילה לא נמצאה',
     sections: 'קטעי התפילה',
     fontSize: 'גודל טקסט',
     nusach: 'נוסח',
@@ -276,6 +294,7 @@ export default {
     tefila: 'תפילה וברכות',
     family: 'בית ומשפחה',
     items: '{{count}} פריטים',
+    notFound: 'התוכן לא נמצא',
   },
 
   reminders: {

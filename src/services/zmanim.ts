@@ -68,9 +68,11 @@ export function getZmanimForDate(location: CityLocation, date: Date): Zman[] {
     sofShma: toJsDate(cal.getSofZmanShmaGRA()),
     sofTfila: toJsDate(cal.getSofZmanTfilaGRA()),
     chatzot: toJsDate(cal.getChatzos()),
-    minchaGedola: toJsDate(cal.getMinchaGedola()),
-    minchaKetana: toJsDate(cal.getMinchaKetana()),
-    plag: toJsDate(cal.getPlagHamincha()),
+    // Explicit sunrise→sunset args (identical to the zero-arg default at sea
+    // level; the lib's zero-arg overloads are missing from its typings)
+    minchaGedola: toJsDate(cal.getMinchaGedola(cal.getSunrise(), cal.getSunset())),
+    minchaKetana: toJsDate(cal.getMinchaKetana(cal.getSunrise(), cal.getSunset())),
+    plag: toJsDate(cal.getPlagHamincha(cal.getSunrise(), cal.getSunset())),
     sunset: toJsDate(cal.getSunset()),
     tzeit: toJsDate(cal.getTzais()),
     tzeitRT: toJsDate(cal.getTzais72()),

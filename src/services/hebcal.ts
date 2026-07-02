@@ -2,7 +2,7 @@
  * Hebrew calendar service — Hebrew date, parashat hashavua, Shabbat times,
  * holidays and fasts. Powered by @hebcal/core.
  */
-import { HDate, HebrewCalendar, Location as HebcalLocation, Sedra } from '@hebcal/core';
+import { HDate, HebrewCalendar, Location as HebcalLocation, ParshaEvent, Sedra } from '@hebcal/core';
 import type { CityLocation } from '../stores/userStore';
 
 export interface HebrewDateInfo {
@@ -68,8 +68,9 @@ export function getShabbatInfo(loc: CityLocation, from: Date = new Date()): Shab
   const hd = new HDate(saturday);
   const il = isInIsrael(loc);
   const sedra = new Sedra(hd.getFullYear(), il);
-  const parshaHe = sedra.getString(hd, 'he-x-NoNikud');
-  const parshaEn = sedra.getString(hd, 'en');
+  const parshaEvent = new ParshaEvent(sedra.lookup(hd));
+  const parshaHe = parshaEvent.render('he-x-NoNikud');
+  const parshaEn = parshaEvent.render('en');
 
   const events = HebrewCalendar.calendar({
     start: friday,
