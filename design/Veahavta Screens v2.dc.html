@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&amp;family=Heebo:wght@300;400;500;600;700;800&amp;family=David+Libre:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E5DC;font-family:'Heebo',system-ui,sans-serif}
+@keyframes vfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes vfloat2{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+@keyframes vspin{to{transform:rotate(360deg)}}
+@keyframes vspinr{to{transform:rotate(-360deg)}}
+@keyframes vpulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.88}}
+@keyframes vglow{0%,100%{opacity:.35}50%{opacity:.85}}
+@keyframes vping{0%{transform:scale(.75);opacity:.65}100%{transform:scale(1.7);opacity:0}}
+@keyframes vbell{0%,55%,100%{transform:rotate(0)}8%{transform:rotate(13deg)}18%{transform:rotate(-11deg)}28%{transform:rotate(8deg)}38%{transform:rotate(-5deg)}46%{transform:rotate(2deg)}}
+@keyframes vshimmer{0%{transform:translateX(-160%) skewX(-18deg)}55%,100%{transform:translateX(260%) skewX(-18deg)}}
+@keyframes vbar{0%{transform:translateX(160%)}100%{transform:translateX(-160%)}}
+@keyframes vdrift{0%,100%{transform:translate(0,0)}50%{transform:translate(12px,9px)}}
+@keyframes vrise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes vpush{0%{opacity:0;transform:translateY(-16px) scale(.96)}5%{opacity:1;transform:translateY(0) scale(1)}88%{opacity:1;transform:translateY(0)}95%,100%{opacity:0;transform:translateY(8px)}}
+@keyframes vnfA{0%,3%{opacity:0;transform:translateY(-26px) rotateX(-75deg)}8%{opacity:1;transform:translateY(0) rotateX(0deg)}25%{transform:translateY(0)}29%{transform:translateY(76px)}46%{transform:translateY(76px)}50%{transform:translateY(152px)}67%{transform:translateY(152px)}71%{transform:translateY(228px)}88%{opacity:1;transform:translateY(228px)}95%,100%{opacity:0;transform:translateY(238px)}}
+@keyframes vnfB{0%,25%{opacity:0;transform:translateY(-26px) rotateX(-75deg)}30%{opacity:1;transform:translateY(0) rotateX(0deg)}46%{transform:translateY(0)}50%{transform:translateY(76px)}67%{transform:translateY(76px)}71%{transform:translateY(152px)}88%{opacity:1;transform:translateY(152px)}95%,100%{opacity:0;transform:translateY(162px)}}
+@keyframes vnfC{0%,46%{opacity:0;transform:translateY(-26px) rotateX(-75deg)}51%{opacity:1;transform:translateY(0) rotateX(0deg)}67%{transform:translateY(0)}71%{transform:translateY(76px)}88%{opacity:1;transform:translateY(76px)}95%,100%{opacity:0;transform:translateY(86px)}}
+@keyframes vnfD{0%,67%{opacity:0;transform:translateY(-26px) rotateX(-75deg)}72%{opacity:1;transform:translateY(0) rotateX(0deg)}88%{opacity:1;transform:translateY(0)}95%,100%{opacity:0;transform:translateY(10px)}}
+.dv-turn{padding:44px 48px 36px;scroll-margin-top:16px}
+.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 8px;direction:rtl}
+.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#0F2A4A;color:#fff;border-radius:4px;text-decoration:none}
+.dv-tname{font:600 14px/1.2 'Heebo',sans-serif;color:#17273D}
+.dv-group{direction:rtl;margin:36px 0 18px;display:flex;align-items:center;gap:12px}
+.dv-gtitle{font:700 13px 'Heebo',sans-serif;color:#0F2A4A;letter-spacing:.02em}
+.dv-gline{flex:1;height:1px;background:rgba(15,42,74,.14)}
+.dv-opts{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start;direction:rtl}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:10px;scroll-margin-top:16px}
+.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(15,42,74,.1);color:#0F2A4A;border-radius:5px;text-decoration:none}
+.dv-olabel{display:flex;align-items:baseline;gap:8px;font:500 12px/1.3 'Heebo',sans-serif;color:rgba(23,39,61,.6);direction:rtl}
+.dv-opt:target .dv-oid{background:#C2A15B;color:#fff}
+.dv-next{margin:28px 0 0;font:13px/1.6 'Heebo',sans-serif;color:rgba(23,39,61,.55);direction:rtl}
+</style>
+</helmet>
+
+<section class="dv-turn" id="t2">
+<div class="dv-thd"><a class="dv-tid" href="#t2">2</a><span class="dv-tname">וְאָהַבְתָ v2 — מיתוג חדש בכתב מנוקד (David Libre) · תנועה עדינה בכל מסך · צללות רב-שכבתיות וגרדיאנטים יוקרתיים</span></div>
+
+<div class="dv-group"><span class="dv-gtitle">פתיחה ואונבורדינג</span><div class="dv-gline"></div></div>
+<div class="dv-opts">
+
+<!-- ═══════════════ 2a SPLASH ═══════════════ -->
+<div class="dv-opt" id="2a">
+<div class="dv-olabel"><a class="dv-oid" href="#2a">2a</a>Splash — פתיחה</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="402px,874px">
+<div dir="rtl" style="height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;background:radial-gradient(120% 90% at 50% 22%, #22497A 0%, #123156 40%, #0C2340 68%, #081729 100%);font-family:'Heebo',sans-serif;overflow:hidden">
+  <div style="position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:460px;height:460px;border-radius:50%;background:radial-gradient(circle, rgba(210,178,108,0.2) 0%, rgba(210,178,108,0) 66%);animation:vglow 5s ease-in-out infinite"></div>
+  <div style="position:absolute;bottom:-180px;left:-100px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle, rgba(34,73,122,0.55) 0%, rgba(34,73,122,0) 70%);animation:vdrift 11s ease-in-out infinite"></div>
+  <div style="display:flex;flex-direction:column;align-items:center;margin-top:-40px;position:relative">
+    <div style="position:relative;width:150px;height:150px;display:flex;align-items:center;justify-content:center">
+      <div style="position:absolute;inset:0;border-radius:50%;border:1px solid rgba(210,178,108,0.28);animation:vspin 44s linear infinite;border-top-color:rgba(210,178,108,0.6)"></div>
+      <div style="position:absolute;inset:13px;border-radius:50%;border:1px dashed rgba(210,178,108,0.35);animation:vspinr 60s linear infinite"></div>
+      <div style="width:100px;height:100px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 38% 30%, rgba(210,178,108,0.16), rgba(210,178,108,0.04) 70%);box-shadow:0 0 0 1px rgba(210,178,108,0.4), 0 18px 44px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.12);animation:vpulse 6s ease-in-out infinite">
+        <svg width="52" height="52" viewBox="0 0 24 24"><polygon points="12,2.6 20.2,16.8 3.8,16.8" style="fill:none;stroke:#DDBE7B;stroke-width:1.1;stroke-linejoin:round"></polygon><polygon points="12,21.4 3.8,7.2 20.2,7.2" style="fill:none;stroke:#DDBE7B;stroke-width:1.1;stroke-linejoin:round"></polygon></svg>
+      </div>
+    </div>
+    <div style="font-family:'David Libre',serif;font-weight:700;font-size:52px;margin-top:30px;letter-spacing:.02em;background:linear-gradient(160deg,#F3E3B4 0%, #DDBE7B 42%, #C2A15B 72%, #A9873F 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none">וְאָהַבְתָ</div>
+    <div style="font-size:15px;font-weight:300;color:rgba(250,248,244,0.72);margin-top:12px;letter-spacing:.08em">כל הזמנים היהודיים שלך · במקום אחד</div>
+  </div>
+  <div style="position:absolute;bottom:96px;left:50%;transform:translateX(-50%);width:72px;height:3px;border-radius:99px;background:rgba(255,255,255,0.1);overflow:hidden">
+    <div style="width:40px;height:100%;border-radius:99px;background:linear-gradient(90deg,#DDBE7B,#B8934A);animation:vbar 1.7s ease-in-out infinite alternate"></div>
+  </div>
+</div>
+</x-import>
+</div>
+
+<!-- ═══════════════ 2b ONBOARDING — זמנים ═══════════════ -->
+<div class="dv-opt" id="2b">
+<div class="dv-olabel"><a class="dv-oid" href="#2b">2b</a>אונבורדינג 1 — כל הזמנים במקום אחד</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div dir="rtl" style="height:100%;box-sizing:border-box;display:flex;flex-direction:column;background:linear-gradient(180deg,#FCFAF6 0%, #F5F0E6 100%);font-family:'Heebo',sans-serif;padding:70px 0 0;position:relative;overflow:hidden">
+  <div style="position:absolute;top:100px;right:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle, rgba(210,178,108,0.14) 0%, rgba(210,178,108,0) 70%);animation:vdrift 10s ease-in-out infinite"></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 24px 0;position:relative">
+    <div style="display:flex;align-items:center;gap:8px">
+      <svg width="20" height="20" viewBox="0 0 24 24"><polygon points="12,2.6 20.2,16.8 3.8,16.8" style="fill:none;stroke:#C2A15B;stroke-width:1.4;stroke-linejoin:round"></polygon><polygon points="12,21.4 3.8,7.2 20.2,7.2" style="fill:none;stroke:#C2A15B;stroke-width:1.4;stroke-linejoin:round"></polygon></svg>
+      <span style="font-family:'David Libre',serif;font-weight:700;font-size:18px;color:#0F2A4A">וְאָהַבְתָ</span>
+    </div>
+    <span style="font-size:14px;font-weight:500;color:#8A93A3">דלג</span>
+  </div>
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;position:relative">
+    <div style="width:290px;height:290px;border-radius:50%;background:radial-gradient(circle at 50% 34%, #F1F5FB 0%, #E2EAF5 100%);position:relative;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 2px 10px rgba(15,42,74,0.06), 0 24px 50px rgba(15,42,74,0.1)">
+      <div style="position:absolute;width:190px;height:190px;border-radius:50%;border:1px dashed rgba(15,42,74,0.2);animation:vspin 70s linear infinite"></div>
+      <div style="position:absolute;width:96px;height:96px;border-radius:50%;background:linear-gradient(165deg,#FFFFFF 0%, #FBF7EE 100%);box-shadow:0 3px 8px rgba(15,42,74,0.08), 0 16px 38px rgba(15,42,74,0.16), inset 0 1px 0 rgba(255,255,255,0.9);display:flex;align-items:center;justify-content:center;animation:vpulse 5.5s ease-in-out infinite">
+        <svg width="44" height="44" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4" style="fill:none;stroke:#C2A15B;stroke-width:1.7"></circle><path d="M12 2.5v2.8M12 18.7v2.8M2.5 12h2.8M18.7 12h2.8M4.9 4.9l2 2M17.1 17.1l2 2M19.1 4.9l-2 2M6.9 17.1l-2 2" style="fill:none;stroke:#C2A15B;stroke-width:1.7;stroke-linecap:round"></path></svg>
+      </div>
+      <div style="position:absolute;top:6px;right:-26px;animation:vfloat 5.5s ease-in-out infinite">
+        <div style="background:linear-gradient(180deg,#FFFFFF,#FDFAF3);border-radius:13px;padding:8px 13px;box-shadow:0 2px 5px rgba(15,42,74,0.06), 0 14px 30px rgba(15,42,74,0.14), inset 0 1px 0 rgba(255,255,255,0.9);display:flex;flex-direction:column;gap:1px">
+          <span style="font-size:10.5px;color:#8A93A3;font-weight:500">עלות השחר</span><span style="font-size:15px;font-weight:700;color:#0F2A4A">04:12</span>
+        </div>
+      </div>
+      <div style="position:absolute;top:96px;left:-40px;animation:vfloat2 6.5s ease-in-out infinite">
+        <div style="background:linear-gradient(180deg,#FFFFFF,#FDFAF3);border-radius:13px;padding:8px 13px;box-shadow:0 2px 5px rgba(15,42,74,0.06), 0 14px 30px rgba(15,42,74,0.14), inset 0 1px 0 rgba(255,255,255,0.9);display:flex;flex-direction:column;gap:1px">
+          <span style="font-size:10.5px;color:#8A93A3;font-weight:500">סוף זמן ק״ש</span><span style="font-size:15px;font-weight:700;color:#0F2A4A">09:13</span>
+        </div>
+      </div>
+      <div style="position:absolute;bottom:34px;right:-34px;animation:vfloat 7s ease-in-out .8s infinite">
+        <div style="background:linear-gradient(165deg,#1B4270 0%, #0F2A4A 80%);border-radius:13px;padding:8px 13px;box-shadow:0 3px 8px rgba(15,42,74,0.2), 0 16px 34px rgba(15,42,74,0.35), inset 0 1px 0 rgba(255,255,255,0.14);display:flex;flex-direction:column;gap:1px">
+          <span style="font-size:10.5px;color:rgba(255,255,255,0.65);font-weight:500">שקיעה</span><span style="font-size:15px;font-weight:700;color:#fff">19:47</span>
+        </div>
+      </div>
+      <div style="position:absolute;bottom:-8px;left:6px;animation:vfloat2 5s ease-in-out .4s infinite">
+        <div style="background:linear-gradient(180deg,#FFFFFF,#FDFAF3);border-radius:13px;padding:8px 13px;box-shadow:0 2px 5px rgba(15,42,74,0.06), 0 14px 30px rgba(15,42,74,0.14), inset 0 1px 0 rgba(255,255,255,0.9);display:flex;flex-direction:column;gap:1px">
+          <span style="font-size:10.5px;color:#8A93A3;font-weight:500">צאת הכוכבים</span><span style="font-size:15px;font-weight:700;color:#0F2A4A">20:19</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:0 28px 58px;display:flex;flex-direction:column;gap:14px;animation:vrise .7s ease-out both">
+    <div style="display:flex;gap:6px">
+      <div style="width:22px;height:6px;border-radius:99px;background:linear-gradient(90deg,#1B4270,#0F2A4A)"></div>
+      <div style="width:6px;height:6px;border-radius:99px;background:#D7D2C6"></div>
+      <div style="width:6px;height:6px;border-radius:99px;background:#D7D2C6"></div>
+      <div style="width:6px;height:6px;border-radius:99px;background:#D7D2C6"></div>
+    </div>
+    <div style="font-family:'David Libre',serif;font-weight:700;font-size:31px;line-height:1.25;color:#17273D">כל זמני התפילה<br>והיום במקום אחד</div>
+    <div style="font-size:15px;font-weight:300;line-height:1.6;color:#6B7686;max-width:300px">עלות השחר, סוף זמן קריאת שמע, שקיעה וצאת הכוכבים — מדויקים למיקום שלך, בלי לחפש.</div>
+    <div style="height:56px;border-radius:18px;background:linear-gradient(115deg,#2E5285 0%, #16345A 45%, #0F2A4A 100%);display:flex;align-items:center;justify-content:center;margin-top:6px;box-shadow:0 3px 8px rgba(15,42,74,0.2), 0 16px 34px rgba(15,42,74,0.4), inset 0 1px 0 rgba(255,255,255,0.18);position:relative;overflow:hidden">
+      <div style="position:absolute;top:0;bottom:0;width:36%;background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.16) 50%,rgba(255,255,255,0) 100%);animation:vshimmer 3.4s ease-in-out infinite"></div>
+      <span style="font-size:16px;font-weight:600;color:#fff">המשך</span>
+    </div>
+  </div>
+</div>
+</x-import>
+</div>
+
+<!-- ═══════════════ 2c ONBOARDING — תזכורות ═══════════════ -->
+<div class="dv-opt" id="2c">
+<div class="dv-olabel"><a class="dv-oid" href="#2c">2c</a>אונבורדינג 2 — תזכורות חכמות</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div dir="rtl" style="height:100%;box-sizing:border-box;display:flex;flex-direction:column;background:linear-gradient(180deg,#FCFAF6 0%, #F5F0E6 100%);font-family:'Heebo',sans-serif;padding:70px 0 0;position:relative;overflow:hidden">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 24px 0;position:relative;z-index:2">
+    <div style="display:flex;align-items:center;gap:8px">
+      <svg width="20" height="20" viewBox="0 0 24 24"><polygon points="12,2.6 20.2,16.8 3.8,16.8" style="fill:none;stroke:#C2A15B;stroke-width:1.4;stroke-linejoin:round"></polygon><polygon points="12,21.4 3.8,7.2 20.2,7.2" style="fill:none;stroke:#C2A15B;stroke-width:1.4;stroke-linejoin:round"></polygon></svg>
+      <span style="font-family:'David Libre',serif;font-weight:700;font-size:18px;color:#0F2A4A">וְאָהַבְתָ</span>
+    </div>
+    <span style="font-size:14px;font-weight:500;color:#8A93A3">דלג</span>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;position:relative">
+    <div style="position:absolute;top:26px;left:50%;transform:translateX(-50%);width:340px;height:340px;border-radius:50%;background:radial-gradient(circle, rgba(210,178,108,0.16) 0%, rgba(210,178,108,0) 70%);animation:vglow 5s ease-in-out infinite"></div>
+    <div style="position:relative;width:104px;height:104px;display:flex;align-items:center;justify-content:center">
+      <div style="position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(194,161,91,0.5);animation:vping 2.6s ease-out infinite"></div>
+      <div style="width:88px;height:88px;border-radius:50%;background:linear-gradient(155deg,#E0C176 0%, #C9A55C 45%, #A9873F 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(176,143,73,0.3), 0 20px 44px rgba(176,143,73,0.45), inset 0 1.5px 0 rgba(255,255,255,0.45)">
+        <div style="animation:vbell 3.4s ease-in-out infinite;transform-origin:50% 12%">
+          <svg width="40" height="40" viewBox="0 0 24 24"><path d="M6.5 16v-5.5a5.5 5.5 0 0 1 11 0V16l1.6 2.6H4.9L6.5 16z" style="fill:none;stroke:#fff;stroke-width:1.7;stroke-linejoin:round"></path><path d="M10.2 21a2 2 0 0 0 3.6 0" style="fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round"></path></svg>
+        </div>
+      </div>
+    </div>
+    <div style="position:relative;width:314px;height:294px;perspective:700px">
+      <div style="position:absolute;top:0;left:0;width:314px;transform-origin:50% 0;animation:vnfA 6s ease-in-out infinite both">
+        <div style="background:linear-gradient(180deg,rgba(255,255,255,0.97),rgba(253,250,243,0.95));border:1px solid rgba(15,42,74,0.06);border-radius:17px;padding:11px 14px;box-shadow:0 3px 8px rgba(15,42,74,0.07), 0 18px 40px rgba(15,42,74,0.15), inset 0 1px 0 rgba(255,255,255,0.9);display:flex;gap:11px;align-items:flex-start">
+          <div style="width:34px;height:34px;border-radius:9px;background:linear-gradient(160deg,#1B4270,#0F2A4A);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.15)">
+            <svg width="17" height="17" viewBox="0 0 24 24"><polygon points="12,2.6 20.2,16.8 3.8,16.8" style="fill:none;stroke:#DDBE7B;stroke-width:1.5;stroke-linejoin:round"></polygon><polygon points="12,21.4 3.8,7.2 20.2,7.2" style="fill:none;stroke:#DDBE7B;stroke-width:1.5;stroke-linejoin:round"></polygon></svg>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:1px">
+            <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'David Libre',serif;font-size:13px;font-weight:700;color:#17273D">וְאָהַבְתָ</span><span style="font-size:10.5px;color:#9AA3B2">עכשיו</span></div>
+            <span style="font-size:12.5px;color:#4A5568;line-height:1.4">מנחה בעוד 20 דקות · שקיעה ב־19:47</span>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;top:0;left:0;width:314px;transform-origin:50% 0;animation:vnfB 6s ease-in-out infinite both">
+        <div style="background:linear-gradient(180deg,rgba(255,255,255,0.97),rgba(253,250,243,0.95));border:1px solid rgba(15,42,74,0.06);border-radius:17px;padding:11px 14px;box-shadow:0 3px 8px rgba(15,42,74,0.07), 0 18px 40px rgba(15,42,74,0.15), inset 0 1px 0 rgba(255,255,255,0.9);display:flex;gap:11px;align-items:flex-start">
+          <div style="width:34px;height:34px;border-radius:9px;background:linear-gradient(160deg,#1B4270,#0F2A4A);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.15)">
+            <svg width="17" height="17" viewBox="0 0 24 24"><polygon points="12,2.6 20.2,16.8 3.8,16.8" style="fill:none;stroke:#DDBE7B;stroke-width:1.5;stroke-linejoin:round"></polygon><polygon points="12,21.4 3.8,7.2 20.2,7.2" style="fill:none;stroke:#DDBE7B;stroke-width:1.5;stroke-linejoin:round"></polygon></svg>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:1px">
+            <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'David Libre',serif;font-size:13px;font-weight:700;color:#17273D">וְאָהַבְתָ</span><span style="font-size:10.5px;color:#9AA3B2">עכשיו</span></div>
+            <span style="font-size:12.5px;color:#4A5568;line-height:1.4">הדלקת נרות בירושלים בעוד חצי שעה</span>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;top:0;left:0;width:314px;transform-origin:50% 0;animation:vnfC 6s ease-in-out infinite both">
+        <div style="background:linear-gradient(180deg,rgba(255,255,255,0.97),rgba(253,250,243,0.95));border:1px solid rgba(15,42,74,0.06);border-radius:17px;padding:11px 14px;box-shadow:0 3px 8px rgba(15,42,74,0.07), 0 18px 40px rgba(15,42,74,0.15), inset 0 1px 0 rgba(255,255,255,0.9);display:flex;gap:11px;align-items:flex-start">
+          <div style="width:34px;height:34px;border-radius:9px;background:linear-gradient(160deg,#1B4270,#0F2A4A);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.15)">
+            <svg width="17" height="17" viewBox="0 0 24 24"><polygon points="12,2.6 20.2,16.8 3.8,16.8" style="fill:none;stroke:#DDBE7B;stroke-width:1.5;stroke-linejoin:round"></polygon><polygon points="12,21.4 3.8,7.2 20.2,7.2" style="fill:none;stroke:#DDBE7B;stroke-width:1.5;stroke-linejoin:round"></polygon></svg>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:1px">
+            <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'David Libre',serif;font-size:13px;font-weight:700;color:#17273D">וְאָהַבְתָ</span><span style="font-size:10.5px;color:#9AA3B2">עכשיו</span></div>
+            <span style="font-size:12.5px;color:#4A5568;line-height:1.4">תהילים היומי מחכה לך — פרקים פ״ג–פ״ז</span>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;top:0;left:0;width:314px;transform-origin:50% 0;animation:vnfD 6s ease-in-out infinite both">
+        <div style="background:linear-gradient(180deg,rgba(255,255,255,0.97),rgba(253,250,243,0.95));border:1px solid rgba(15,42,74,0.06);border-radius:17px;padding:11px 14px;box-shadow:0 3px 8px rgba(15,42,74,0.07), 0 18px 40px rgba(15,42,74,0.15), inset 0 1px 0 rgba(255,255,255,0.9);display:flex;gap:11px;align-items:flex-start">
+          <div style="width:34px;height:34px;border-radius:9px;background:linear-gradient(160deg,#1B4270,#0F2A4A);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.15)">
+            <svg width="17" height="17" viewBox="0 0 24 24"><polygon points="12,2.6 20.2,16.8 3.8,16.8" style="fill:none;stroke:#DDBE7B;stroke-width:1.5;stroke-linejoin:round"></polygon><polygon points="12,21.4 3.8,7.2 20.2,7.2" style="fill:none;stroke:#DDBE7B;stroke-width:1.5;stroke-linejoin:round"></polygon></svg>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:1px">
+            <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'David Libre',serif;font-size:13px;font-weight:700;color:#17273D">וְאָהַבְתָ</span><span style="font-size:10.5px;color:#9AA3B2">עכשיו</span></div>
+            <span style="font-size:12.5px;color:#4A5568;line-height:1.4">צאת הכוכבים ב־20:19 · זמן ערבית</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:0 28px 58px;display:flex;flex-direction:column;gap:14px;animation:vrise .7s ease-out both">
+    <div style="display:flex;gap:6px">
+      <div style="width:6px;height:6px;border-radius:99px;background:#D7D2C6"></div>
+      <div style="width:22px;height:6px;border-radius:99px;background:linear-gradient(90deg,#1B4270,#0F2A4A)"></div>
+      <div style="width:6px;height:6px;border-radius:99px;background:#D7D2C6"></div>
+      <div style="width:6px;height:6px;border-radius:99px;background:#D7D2C6"></div>
+    </div>
+    <div style="font-family:'David Libre',serif;font-weight:700;font-size:31px;line-height:1.25;color:#17273D">תזכורות חכמות<br>לפי המיקום שלך</div>
+    <div style="font-size:15px;font-weight:300;line-height:1.6;color:#6B7686;max-width:300px">התראה עדינה בדיוק בזמן הנכון — לתפילה, להדלקת נרות ולכל רגע חשוב.</div>
+    <div style="height:56px;border-radius:18px;background:linear-gradient(115deg,#2E5285 0%, #16345A 45%, #0F2A4A 100%);display:flex;align-items:center;justify-content:center;margin-top:6px;box-shadow:0 3px 8px rgba(15,42,74,0.2), 0 16px 34px rgba(15,42,74,0.4), inset 0 1px 0 rgba(255,255,255,0.18);position:relative;overflow:hidden">
+      <div style="position:absolute;top:0;bottom:0;width:36%;background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.16) 50%,rgba(255,255,255,0) 100%);animation:vshimmer 3.4s ease-in-out infinite"></div>
+      <span style="font-size:16px;font-weight:600;color:#fff">המשך</span>
+    </div>
+  </div>
+</div>
+</x-import>
+</div>
+
+<!-- ═══════════════ 2d ONBOARDING — תוכן יומי ═══════════════ -->
+<div class="dv-opt" id="2d">
+<div class="dv-olabel"><a class="dv-oid" href="#2d">2d</a>אונבורדינג 3 — תוכן יומי קצר</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div dir="rtl" style="height:100%;box-sizing:border-box;display:flex;flex-direction:column;background:linear-gradient(180deg,#FCFAF6 0%, #F5F0E6 100%);font-family:'Heebo',sans-serif;padding:70px 0 0;position:relative;overflow:hidden">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 24px 0;position:relative;z-index:2">
+    <div style="display:flex;align-items:center;gap:8px">
+      <svg width="20" height="20" viewBox="0 0 24 24"><polygon points="12,2.6 20.2,16.8 3.8,16.8" style="fill:none;stroke:#C2A15B;stroke-width:1.4;stroke-linejoin:round"></polygon><polygon points="12,21.4 3.8,7.2 20.2,7.2" style="fill:none;stroke:#C2A15B;stroke-width:1.4;stroke-linejoin:round"></polygon></svg>
+      <span style="font-family:'David Libre',serif;font-weight:700;font-size:18px;color:#0F2A4A">וְאָהַבְתָ</span>
+    </div>
+    <span style="font-size:14px;font-weight:500;color:#8A93A3">דלג</span>
+  </div>
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;position:relative">
+    <div style="position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle, rgba(210,178,108,0.13) 0%, rgba(210,178,108,0) 70%);animation:vglow 6s ease-in-out infinite"></div>
+    <div style="position:relative;width:250px;height:320px;animation:vfloat 7s ease-in-out infinite">
+      <div style="position:absolute;inset:14px 0 auto 0;height:280px;background:linear-gradient(180deg,#EFE8D6,#E9E1CC);border-radius:22px;transform:rotate(7deg);box-shadow:0 10px 26px rgba(15,42,74,0.09)"></div>
+      <div style="position:absolute;inset:8px 0 auto 0;height:288px;background:linear-gradient(180deg,#E4EBF4,#DAE4F0);border-radius:22px;transform:rotate(-6deg);box-shadow:0 10px 26px rgba(15,42,74,0.09)"></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,#FFFFFF 0%, #FDFAF3 100%);border-radius:22px;box-shadow:0 4px 10px rgba(15,42,74,0.07), 0 28px 60px rgba(15,42,74,0.2), inset 0 1px 0 rgba(255,255,255,0.9);padding:24px 22px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box;border-top:2.5px solid #DDBE7B">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="background:linear-gradient(135deg,rgba(224,193,118,0.28),rgba(194,161,91,0.16));color:#A9873F;font-size:11.5px;font-weight:700;border-radius:99px;padding:4px 11px">הלכה יומית</span>
+          <span style="font-size:11.5px;color:#9AA3B2">2 דק׳ קריאה</span>
+        </div>
+        <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:21px;line-height:1.35;color:#17273D">ברכות השחר — להתחיל את היום בתודה</div>
+        <div style="display:flex;flex-direction:column;gap:9px;margin-top:2px">
+          <div style="height:9px;border-radius:99px;background:linear-gradient(90deg,#EFECE4,#F5F2EA);width:100%"></div>
+          <div style="height:9px;border-radius:99px;background:linear-gradient(90deg,#EFECE4,#F5F2EA);width:92%"></div>
+          <div style="height:9px;border-radius:99px;background:linear-gradient(90deg,#EFECE4,#F5F2EA);width:96%"></div>
+          <div style="height:9px;border-radius:99px;background:linear-gradient(90deg,#EFECE4,#F5F2EA);width:64%"></div>
+        </div>
+        <div style="margin-top:auto;display:flex;align-items:center;gap:6px">
+          <span style="font-size:13.5px;font-weight:600;color:#0F2A4A">לקריאה</span>
+          <svg width="14" height="14" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" style="fill:none;stroke:#0F2A4A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path></svg>
+        </div>
+      </div>
+      <div style="position:absolute;top:-16px;left:-22px;animation:vfloat2 5s ease-in-out infinite">
+        <div style="background:linear-gradient(160deg,#1B4270,#0F2A4A);color:#fff;border-radius:99px;padding:7px 14px;font-size:12px;font-weight:600;box-shadow:0 3px 8px rgba(15,42,74,0.2), 0 14px 30px rgba(15,42,74,0.35), inset 0 1px 0 rgba(255,255,255,0.15)">מנהג היום</div>
+      </div>
+      <div style="position:absolute;bottom:-10px;right:-26px;animation:vfloat 6s ease-in-out .5s infinite">
+        <div style="background:linear-gradient(180deg,#FFFFFF,#FBF6EA);border-radius:99px;padding:7px 14px;font-size:12px;font-weight:600;color:#A9873F;box-shadow:0 3px 8px rgba(169,135,63,0.12), 0 14px 30px rgba(169,135,63,0.2);border:1px solid rgba(194,161,91,0.35)">תהילים היומי</div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:0 28px 58px;display:flex;flex-direction:column;gap:14px;animation:vrise .7s ease-out both">
+    <div style="display:flex;gap:6px">
+      <div style="width:6px;height:6px;border-radius:99px;background:#D7D2C6"></div>
+      <div style="width:6px;height:6px;border-radius:99px;background:#D7D2C6"></div>
+      <div style="width:22px;height:6px;border-radius:99px;background:linear-gradient(90deg,#1B4270,#0F2A4A)"></div>
+      <div style="width:6px;height:6px;border-radius:99px;background:#D7D2C6"></div>
+    </div>
+    <div style="font-family:'David Libre',serif;font-weight:700;font-size:31px;line-height:1.25;color:#17273D">מנהגים, הלכות<br>ותוכן יומי קצר</div>
+    <div style="font-size:15px;font-weight:300;line-height:1.6;color:#6B7686;max-width:300px">רגע אחד ביום של לימוד נעים וברור — בלי להרגיש ספר הלכה כבד.</div>
+    <div style="height:56px;border-radius:18px;background:linear-gradient(115deg,#2E5285 0%, #16345A 45%, #0F2A4A 100%);display:flex;align-items:center;justify-content:center;margin-top:6px;box-shadow:0 3px 8px rgba(15,42,74,0.2), 0 16px 34px rgba(15,42,74,0.4), inset 0 1px 0 rgba(255,255,255,0.18);position:relative;overflow:hidden">
+      <div style="position:absolute;top:0;bottom:0;width:36%;background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.16) 50%,rgba(255,255,255,0) 100%);animation:vshimmer 3.4s ease-in-out infinite"></div>
+      <span style="font-size:16px;font-weight:600;color:#fff">המשך</span>
+    </div>
+  </div>
+</div>
+</x-import>
+</div>
+
+<!-- ═══════════════ 2e ONBOARDING — אישי ═══════════════ -->
+<div class="dv-opt" id="2e">
+<div class="dv-olabel"><a class="dv-oid" href="#2e">2e</a>אונבורדינג 4 — חוויה אישית ומדויקת</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div dir="rtl" style="height:100%;box-sizing:border-box;display:flex;flex-direction:column;background:linear-gradient(180deg,#FCFAF6 0%, #F5F0E6 100%);font-family:'Heebo',sans-serif;padding:70px 0 0;position:relative;overflow:hidden">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 24px 0;position:relative;z-index:2">
+    <div style="display:flex;align-items:center;gap:8px">
+      <svg width="20" height="20" viewBox="0 0 24 24"><polygon points="12,2.6 20.2,16.8 3.8,16.8" style="fill:none;stroke:#C2A15B;stroke-width:1.4;stroke-linejoin:round"></polygon><polygon points="12,21.4 3.8,7.2 20.2,7.2" style="fill:none;stroke:#C2A15B;stroke-width:1.4;stroke-linejoin:round"></polygon></svg>
+      <span style="font-family:'David Libre',serif;font-weight:700;font-size:18px;color:#0F2A4A">וְאָהַבְתָ</span>
+    </div>
+    <span style="font-size:14px;font-weight:500;color:#8A93A3">דלג</span>
+  </div>
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;position:relative">
+    <div style="position:absolute;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle, rgba(210,178,108,0.12) 0%, rgba(210,178,108,0) 70%);animation:vglow 5.5s ease-in-out infinite"></div>
+    <div style="width:292px;background:linear-gradient(180deg,#FFFFFF 0%, #FDFAF3 100%);border:1px solid rgba(194,161,91,0.25);border-top:2.5px solid #DDBE7B;border-radius:24px;box-shadow:0 4px 10px rgba(15,42,74,0.07), 0 28px 60px rgba(15,42,74,0.18), inset 0 1px 0 rgba(255,255,255,0.9);padding:20px;display:flex;flex-direction:column;gap:14px;position:relative;animation:vfloat 7s ease-in-out infinite">
+      <div style="position:absolute;top:-13px;left:24px;animation:vpulse 4s ease-in-out infinite"><svg width="22" height="22" viewBox="0 0 24 24"><polygon points="12,2 14.4,9.6 22,12 14.4,14.4 12,22 9.6,14.4 2,12 9.6,9.6" style="fill:#DDBE7B"></polygon></svg></div>
+      <div style="position:absolute;bottom:34px;right:-26px;animation:vfloat2 5s ease-in-out .5s infinite"><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12,2 14.4,9.6 22,12 14.4,14.4 12,22 9.6,14.4 2,12 9.6,9.6" style="fill:rgba(194,161,91,0.5)"></polygon></svg></div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 36% 28%, #22497A 0%, #123156 55%, #0C2340 100%);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 8px 18px rgba(15,42,74,0.3), inset 0 1px 0 rgba(255,255,255,0.18)">
+          <svg width="22" height="22" viewBox="0 0 24 24"><polygon points="12,2.6 20.2,16.8 3.8,16.8" style="fill:none;stroke:#DDBE7B;stroke-width:1.3;stroke-linejoin:round"></polygon><polygon points="12,21.4 3.8,7.2 20.2,7.2" style="fill:none;stroke:#DDBE7B;stroke-width:1.3;stroke-linejoin:round"></polygon></svg>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:1px">
+          <span style="font-family:'David Libre',serif;font-size:16.5px;font-weight:700;color:#17273D">המסע היהודי שלי</span>
+          <span style="font-size:12px;font-weight:300;color:#8A93A3">נבנה במיוחד עבורך</span>
+        </div>
+      </div>
+      <div style="height:1px;background:linear-gradient(90deg,rgba(194,161,91,0.35),rgba(194,161,91,0.05))"></div>
+      <div style="display:flex;align-items:center;gap:11px;animation:vrise .6s ease-out .2s both">
+        <div style="width:32px;height:32px;border-radius:10px;background:linear-gradient(170deg,#F0F5FC,#E4EDF8);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.8)"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 6c-2.1-1.5-5-2-8-2v14c3 0 5.9.5 8 2 2.1-1.5 5-2 8-2V4c-3 0-5.9.5-8 2z" style="fill:none;stroke:#0F2A4A;stroke-width:1.5;stroke-linejoin:round"></path><path d="M12 6v14" style="fill:none;stroke:#0F2A4A;stroke-width:1.5"></path></svg></div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:0"><span style="font-size:11px;color:#9AA3B2">נוסח תפילה</span><span style="font-size:14px;font-weight:700;color:#17273D">ספרד</span></div>
+        <div style="width:19px;height:19px;border-radius:50%;background:linear-gradient(135deg,rgba(224,193,118,0.4),rgba(194,161,91,0.2));display:flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" style="fill:none;stroke:#A9873F;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round"></path></svg></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:11px;animation:vrise .6s ease-out .45s both">
+        <div style="width:32px;height:32px;border-radius:10px;background:linear-gradient(170deg,#F0F5FC,#E4EDF8);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.8)"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z" style="fill:none;stroke:#0F2A4A;stroke-width:1.5"></path><circle cx="12" cy="10" r="2.4" style="fill:none;stroke:#0F2A4A;stroke-width:1.5"></circle></svg></div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:0"><span style="font-size:11px;color:#9AA3B2">מיקום</span><span style="font-size:14px;font-weight:700;color:#17273D">ירושלים</span></div>
+        <div style="width:19px;height:19px;border-radius:50%;background:linear-gradient(135deg,rgba(224,193,118,0.4),rgba(194,161,91,0.2));display:flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" style="fill:none;stroke:#A9873F;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round"></path></svg></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:11px;animation:vrise .6s ease-out .7s both">
+        <div style="width:32px;height:32px;border-radius:10px;background:linear-gradient(170deg,#F0F5FC,#E4EDF8);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.8)"><svg width="15" height="15" viewBox="0 0 24 24"><polygon points="12,2.6 20.2,16.8 3.8,16.8" style="fill:none;stroke:#0F2A4A;stroke-width:1.5;stroke-linejoin:round"></polygon><polygon points="12,21.4 3.8,7.2 20.2,7.2" style="fill:none;stroke:#0F2A4A;stroke-width:1.5;stroke-linejoin:round"></polygon></svg></div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:0"><span style="font-size:11px;color:#9AA3B2">חיבור למסורת</span><span style="font-size:14px;font-weight:700;color:#17273D">מסורתי</span></div>
+        <div style="width:19px;height:19px;border-radius:50%;background:linear-gradient(135deg,rgba(224,193,118,0.4),rgba(194,161,91,0.2));display:flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" style="fill:none;stroke:#A9873F;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round"></path></svg></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:11px;animation:vrise .6s ease-out .95s both">
+        <div style="width:32px;height:32px;border-radius:10px;background:linear-gradient(170deg,#F0F5FC,#E4EDF8);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.8)"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M6.5 16v-5.5a5.5 5.5 0 0 1 11 0V16l1.6 2.6H4.9L6.5 16z" style="fill:none;stroke:#0F2A4A;stroke-width:1.5;stroke-linejoin:round"></path><path d="M10.2 21a2 2 0 0 0 3.6 0" style="fill:none;stroke:#0F2A4A;stroke-width:1.5;stroke-linecap:round"></path></svg></div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:0"><span style="font-size:11px;color:#9AA3B2">תזכורות</span><span style="font-size:14px;font-weight:700;color:#17273D">5 פעילות</span></div>
+        <div style="width:19px;height:19px;border-radius:50%;background:linear-gradient(135deg,rgba(224,193,118,0.4),rgba(194,161,91,0.2));display:flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" style="fill:none;stroke:#A9873F;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round"></path></svg></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:2px;animation:vrise .6s ease-out 1.2s both">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <span style="font-size:11.5px;font-weight:600;color:#A9873F">מותאם אישית</span>
+          <span style="font-size:11.5px;font-weight:700;color:#A9873F">92%</span>
+        </div>
+        <div style="height:5px;border-radius:99px;background:#EFEBE1;overflow:hidden"><div style="width:92%;height:100%;border-radius:99px;background:linear-gradient(90deg,#DDBE7B,#B8934A)"></div></div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:0 28px 58px;display:flex;flex-direction:column;gap:14px;animation:vrise .7s ease-out both">
+    <div style="display:flex;gap:6px">
+      <div style="width:6px;height:6px;border-radius:99px;background:#D7D2C6"></div>
+      <div style="width:6px;height:6px;border-radius:99px;background:#D7D2C6"></div>
+      <div style="width:6px;height:6px;border-radius:99px;background:#D7D2C6"></div>
+      <div style="width:22px;height:6px;border-radius:99px;background:linear-gradient(90deg,#1B4270,#0F2A4A)"></div>
+    </div>
+    <div style="font-family:'David Libre',serif;font-weight:700;font-size:31px;line-height:1.25;color:#17273D">חוויה יהודית<br>אישית ומדויקת</div>
+    <div style="font-size:15px;font-weight:300;line-height:1.6;color:#6B7686;max-width:300px">נוסח, מיקום, מנהגים והתזכורות שלך — הכול מותאם אליך. נכיר אותך בכמה שאלות קצרות.</div>
+    <div style="height:54px;border-radius:16px;background:linear-gradient(160deg,#1B4270 0%, #0F2A4A 75%);display:flex;align-items:center;justify-content:center;margin-top:6px;box-shadow:0 3px 8px rgba(15,42,74,0.2), 0 16px 34px rgba(15,42,74,0.4), inset 0 1px 0 rgba(255,255,255,0.16);position:relative;overflow:hidden">
+      <div style="position:absolute;top:0;bottom:0;width:36%;background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.2) 50%,rgba(255,255,255,0) 100%);animation:vshimmer 3.2s ease-in-out infinite"></div>
+      <span style="font-size:16px;font-weight:600;color:#fff">בוא נתחיל</span>
+    </div>
+  </div>
+</div>
+</x-import>
+</div>
+</div>
+
+<div class="dv-group"><span class="dv-gtitle">שאלון התאמה אישית</span><div class="dv-gline"></div></div>
+<div class="dv-opts">
+
+<!-- ═══════════════ 2f QUIZ — מגדר ═══════════════ -->
+<div class="dv-opt" id="2f">
+<div class="dv-olabel"><a class="dv-oid" href="#2f">2f</a>שאלון 1 — גבר / אישה</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div dir="rtl" style="height:100%;box-sizing:border-box;display:flex;flex-direction:column;background:linear-gradient(180deg,#FCFAF6 0%, #F5F0E6 100%);font-family:'Heebo',sans-serif;padding:70px 0 0">
+  <div style="display:flex;align-items:center;gap:14px;padding:10px 24px 0">
+    <svg width="18" height="18" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" style="fill:none;stroke:#17273D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path></svg>
+    <div style="flex:1;display:flex;gap:5px">
+      <div style="flex:1;height:4px;border-radius:99px;background:linear-gradient(90deg,#DDBE7B,#B8934A)"></div>
+      <div style="flex:1;height:4px;border-radius:99px;background:#E4DFD3"></div>
+      <div style="flex:1;height:4px;border-radius:99px;background:#E4DFD3"></div>
+      <div style="flex:1;height:4px;border-radius:99px;background:#E4DFD3"></div>
+    </div>
+    <span style="font-size:12.5px;font-weight:600;color:#9AA3B2">1/4</span>
+  </div>
+  <div style="padding:38px 28px 0;display:flex;flex-direction:column;gap:8px;animation:vrise .6s ease-out both">
+    <div style="font-family:'David Libre',serif;font-weight:700;font-size:29px;line-height:1.3;color:#17273D">כדי לדייק עבורך<br>איך לפנות אליך?</div>
+    <div style="font-size:14.5px;font-weight:300;color:#6B7686">התוכן והתפילות יותאמו בהתאם</div>
+  </div>
+  <div style="display:flex;gap:14px;padding:30px 28px 0;animation:vrise .6s ease-out .1s both">
+    <div style="flex:1;aspect-ratio:1/1.06;border-radius:20px;background:linear-gradient(170deg,#F0F5FC 0%, #E4EDF8 100%);border:2px solid #0F2A4A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;position:relative;box-shadow:0 3px 8px rgba(15,42,74,0.08), 0 18px 40px rgba(15,42,74,0.16), inset 0 1px 0 rgba(255,255,255,0.8)">
+      <div style="position:absolute;top:12px;left:12px;width:22px;height:22px;border-radius:50%;background:linear-gradient(160deg,#1B4270,#0F2A4A);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(15,42,74,0.3)">
+        <svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" style="fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"></path></svg>
+      </div>
+      <div style="width:66px;height:66px;border-radius:50%;background:linear-gradient(180deg,#FFFFFF,#F8F4EA);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(15,42,74,0.06), 0 12px 26px rgba(15,42,74,0.12), inset 0 1px 0 rgba(255,255,255,0.9)">
+        <svg width="32" height="32" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" style="fill:none;stroke:#0F2A4A;stroke-width:1.7"></circle><path d="M5.5 20a6.5 6.5 0 0 1 13 0" style="fill:none;stroke:#0F2A4A;stroke-width:1.7;stroke-linecap:round"></path><path d="M8.5 8a7 7 0 0 1 7-2.4" style="fill:none;stroke:#C2A15B;stroke-width:1.7;stroke-linecap:round"></path></svg>
+      </div>
+      <span style="font-size:17px;font-weight:700;color:#0F2A4A">גבר</span>
+    </div>
+    <div style="flex:1;aspect-ratio:1/1.06;border-radius:20px;background:linear-gradient(180deg,#FFFFFF,#FCF9F2);border:1.5px solid #E8E4DA;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;box-shadow:0 1px 3px rgba(15,42,74,0.04), 0 10px 24px rgba(15,42,74,0.06)">
+      <div style="width:66px;height:66px;border-radius:50%;background:linear-gradient(180deg,#FAF8F4,#F2EEE4);display:flex;align-items:center;justify-content:center">
+        <svg width="32" height="32" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" style="fill:none;stroke:#6B7686;stroke-width:1.7"></circle><path d="M5.5 20a6.5 6.5 0 0 1 13 0" style="fill:none;stroke:#6B7686;stroke-width:1.7;stroke-linecap:round"></path></svg>
+      </div>
+      <span style="font-size:17px;font-weight:600;color:#4A5568">אישה</span>
+    </div>
+  </div>
+  <div style="margin-top:auto;padding:0 28px 58px">
+    <div style="height:54px;border-radius:16px;background:linear-gradient(160deg,#1B4270 0%, #0F2A4A 75%);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(15,42,74,0.2), 0 16px 34px rgba(15,42,74,0.4), inset 0 1px 0 rgba(255,255,255,0.16);position:relative;overflow:hidden">
+      <div style="position:absolute;top:0;bottom:0;width:36%;background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.2) 50%,rgba(255,255,255,0) 100%);animation:vshimmer 3.2s ease-in-out infinite"></div>
+      <span style="font-size:16px;font-weight:600;color:#fff">המשך</span>
+    </div>
+  </div>
+</div>
+</x-import>
+</div>
+
+<!-- ═══════════════ 2g QUIZ — גיל ═══════════════ -->
+<div class="dv-opt" id="2g">
+<div class="dv-olabel"><a class="dv-oid" href="#2g">2g</a>שאלון 2 — גיל</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div dir="rtl" style="height:100%;box-sizing:border-box;display:flex;flex-direction:column;background:linear-gradient(180deg,#FCFAF6 0%, #F5F0E6 100%);font-family:'Heebo',sans-serif;padding:70px 0 0">
+  <div style="display:flex;align-items:center;gap:14px;padding:10px 24px 0">
+    <svg width="18" height="18" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" style="fill:none;stroke:#17273D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path></svg>
+    <div style="flex:1;display:flex;gap:5px">
+      <div style="flex:1;height:4px;border-radius:99px;background:linear-gradient(90deg,#DDBE7B,#B8934A)"></div>
+      <div style="flex:1;height:4px;border-radius:99px;background:linear-gradient(90deg,#DDBE7B,#B8934A)"></div>
+      <div style="flex:1;height:4px;border-radius:99px;background:#E4DFD3"></div>
+      <div style="flex:1;height:4px;border-radius:99px;background:#E4DFD3"></div>
+    </div>
+    <span style="font-size:12.5px;font-weight:600;color:#9AA3B2">2/4</span>
+  </div>
+  <div style="padding:38px 28px 0;display:flex;flex-direction:column;gap:8px;animation:vrise .6s ease-out both">
+    <div style="font-family:'David Libre',serif;font-weight:700;font-size:29px;line-height:1.3;color:#17273D">מהו גילך?</div>
+    <div style="font-size:14.5px;font-weight:300;color:#6B7686">כך נדע להתאים את סגנון התוכן</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:11px;padding:28px 28px 0;animation:vrise .6s ease-out .1s both">
+    <div style="height:58px;border-radius:16px;background:linear-gradient(180deg,#FFFFFF,#FCF9F2);border:1.5px solid #E8E4DA;display:flex;align-items:center;padding:0 18px;font-size:15.5px;font-weight:500;color:#4A5568;box-shadow:0 1px 3px rgba(15,42,74,0.04), 0 8px 20px rgba(15,42,74,0.05)">עד 18</div>
+    <div style="height:58px;border-radius:16px;background:linear-gradient(180deg,#FFFFFF,#FCF9F2);border:1.5px solid #E8E4DA;display:flex;align-items:center;padding:0 18px;font-size:15.5px;font-weight:500;color:#4A5568;box-shadow:0 1px 3px rgba(15,42,74,0.04), 0 8px 20px rgba(15,42,74,0.05)">18–29</div>
+    <div style="height:58px;border-radius:16px;background:linear-gradient(170deg,#F0F5FC 0%, #E4EDF8 100%);border:2px solid #0F2A4A;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:15.5px;font-weight:700;color:#0F2A4A;box-shadow:0 3px 8px rgba(15,42,74,0.08), 0 14px 32px rgba(15,42,74,0.14), inset 0 1px 0 rgba(255,255,255,0.8)">30–44
+      <div style="width:22px;height:22px;border-radius:50%;background:linear-gradient(160deg,#1B4270,#0F2A4A);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(15,42,74,0.3)">
+        <svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" style="fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"></path></svg>
+      </div>
+    </div>
+    <div style="height:58px;border-radius:16px;background:linear-gradient(180deg,#FFFFFF,#FCF9F2);border:1.5px solid #E8E4DA;display:flex;align-items:center;padding:0 18px;font-size:15.5px;font-weight:500;color:#4A5568;box-shadow:0 1px 3px rgba(15,42,74,0.04), 0 8px 20px rgba(15,42,74,0.05)">45–59</div>
+    <div style="height:58px;border-radius:16px;background:linear-gradient(180deg,#FFFFFF,#FCF9F2);border:1.5px solid #E8E4DA;display:flex;align-items:center;padding:0 18px;font-size:15.5px;font-weight:500;color:#4A5568;box-shadow:0 1px 3px rgba(15,42,74,0.04), 0 8px 20px rgba(15,42,74,0.05)">60+</div>
+  </div>
+  <div style="margin-top:auto;padding:0 28px 58px">
+    <div style="height:54px;border-radius:16px;background:linear-gradient(160deg,#1B4270 0%, #0F2A4A 75%);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(15,42,74,0.2), 0 16px 34px rgba(15,42,74,0.4), inset 0 1px 0 rgba(255,255,255,0.16);position:relative;overflow:hidden">
+      <div style="position:absolute;top:0;bottom:0;width:36%;background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.2) 50%,rgba(255,255,255,0) 100%);animation:vshimmer 3.2s ease-in-out infinite"></div>
+      <span style="font-size:16px;font-weight:600;color:#fff">המשך</span>
+    </div>
+  </div>
+</div>
+</x-import>
+</div>
+
+<!-- ═══════════════ 2h QUIZ — מטרות ═══════════════ -->
+<div class="dv-opt" id="2h">
+<div class="dv-olabel"><a class="dv-oid" href="#2h">2h</a>שאלון 3 — מה תרצה להשיג (בחירה מרובה)</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div dir="rtl" style="height:100%;box-sizing:border-box;display:flex;flex-direction:column;background:linear-gradient(180deg,#FCFAF6 0%, #F5F0E6 100%);font-family:'Heebo',sans-serif;padding:70px 0 0">
+  <div style="display:flex;align-items:center;gap:14px;padding:10px 24px 0">
+    <svg width="18" height="18" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" style="fill:none;stroke:#17273D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path></svg>
+    <div style="flex:1;display:flex;gap:5px">
+      <div style="flex:1;height:4px;border-radius:99px;background:linear-gradient(90deg,#DDBE7B,#B8934A)"></div>
+      <div style="flex:1;height:4px;border-radius:99px;background:linear-gradient(90deg,#DDBE7B,#B8934A)"></div>
+      <div style="flex:1;height:4px;border-radius:99px;background:linear-gradient(90deg,#DDBE7B,#B8934A)"></div>
+      <div style="flex:1;height:4px;border-radius:99px;background:#E4DFD3"></div>
+    </div>
+    <span style="font-size:12.5px;font-weight:600;color:#9AA3B2">3/4</span>
+  </div>
+  <div style="padding:38px 28px 0;display:flex;flex-direction:column;gap:8px;animation:vrise .6s ease-out both">
+    <div style="font-family:'David Libre',serif;font-weight:700;font-size:29px;line-height:1.3;color:#17273D">מה תרצה להשיג<br>עם וְאָהַבְתָ?</div>
+    <div style="font-size:14.5px;font-weight:300;color:#6B7686">אפשר לבחור יותר מאחד</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:11px;padding:28px 28px 0;animation:vrise .6s ease-out .1s both">
+    <div style="min-height:58px;border-radius:16px;background:linear-gradient(170deg,#F0F5FC 0%, #E4EDF8 100%);border:2px solid #0F2A4A;display:flex;align-items:center;gap:12px;padding:0 18px;box-shadow:0 3px 8px rgba(15,42,74,0.08), 0 14px 32px rgba(15,42,74,0.14), inset 0 1px 0 rgba(255,255,255,0.8)">
+      <svg width="21" height="21" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" style="fill:none;stroke:#0F2A4A;stroke-width:1.7"></circle><path d="M12 7.5V12l3 2" style="fill:none;stroke:#0F2A4A;stroke-width:1.7;stroke-linecap:round"></path></svg>
+      <span style="flex:1;font-size:15px;font-weight:700;color:#0F2A4A">לא לפספס זמני תפילה</span>
+      <div style="width:22px;height:22px;border-radius:7px;background:linear-gradient(160deg,#1B4270,#0F2A4A);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(15,42,74,0.3)"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" style="fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"></path></svg></div>
+    </div>
+    <div style="min-height:58px;border-radius:16px;background:linear-gradient(180deg,#FFFFFF,#FCF9F2);border:1.5px solid #E8E4DA;display:flex;align-items:center;gap:12px;padding:0 18px;box-shadow:0 1px 3px rgba(15,42,74,0.04), 0 8px 20px rgba(15,42,74,0.05)">
+      <svg width="21" height="21" viewBox="0 0 24 24"><path d="M12 6c-2.1-1.5-5-2-8-2v14c3 0 5.9.5 8 2 2.1-1.5 5-2 8-2V4c-3 0-5.9.5-8 2z" style="fill:none;stroke:#6B7686;stroke-width:1.6;stroke-linejoin:round"></path><path d="M12 6v14" style="fill:none;stroke:#6B7686;stroke-width:1.6"></path></svg>
+      <span style="flex:1;font-size:15px;font-weight:500;color:#4A5568">ללמוד הלכה ומנהגים</span>
+      <div style="width:22px;height:22px;border-radius:7px;border:1.5px solid #D7D2C6;background:#fff"></div>
+    </div>
+    <div style="min-height:58px;border-radius:16px;background:linear-gradient(170deg,#F0F5FC 0%, #E4EDF8 100%);border:2px solid #0F2A4A;display:flex;align-items:center;gap:12px;padding:0 18px;box-shadow:0 3px 8px rgba(15,42,74,0.08), 0 14px 32px rgba(15,42,74,0.14), inset 0 1px 0 rgba(255,255,255,0.8)">
+      <svg width="21" height="21" viewBox="0 0 24 24"><rect x="10" y="10.5" width="4" height="9.5" rx="1.4" style="fill:none;stroke:#0F2A4A;stroke-width:1.6"></rect><path d="M12 3.4c1.5 1.9 2.3 3 2.3 4.1a2.3 2.3 0 1 1-4.6 0c0-1.1.8-2.2 2.3-4.1z" style="fill:none;stroke:#0F2A4A;stroke-width:1.6;stroke-linejoin:round"></path></svg>
+      <span style="flex:1;font-size:15px;font-weight:700;color:#0F2A4A">תזכורות לשבת וחגים</span>
+      <div style="width:22px;height:22px;border-radius:7px;background:linear-gradient(160deg,#1B4270,#0F2A4A);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(15,42,74,0.3)"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" style="fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"></path></svg></div>
+    </div>
+    <div style="min-height:58px;border-radius:16px;background:linear-gradient(180deg,#FFFFFF,#FCF9F2);border:1.5px solid #E8E4DA;display:flex;align-items:center;gap:12px;padding:0 18px;box-shadow:0 1px 3px rgba(15,42,74,0.04), 0 8px 20px rgba(15,42,74,0.05)">
+      <svg width="21" height="21" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z" style="fill:none;stroke:#6B7686;stroke-width:1.6"></path><circle cx="12" cy="10" r="2.4" style="fill:none;stroke:#6B7686;stroke-width:1.6"></circle></svg>
+      <span style="flex:1;font-size:15px;font-weight:500;color:#4A5568">תהילים וקריאת שמע</span>
+      <div style="width:22px;height:22px;border-radius:7px;border:1.5px solid #D7D2C6;background:#fff"></div>
+    </div>
+    <div style="min-height:58px;border-radius:16px;background:linear-gradient(180deg,#FFFFFF,#FCF9F2);border:1.5px solid #E8E4DA;display:flex;align-items:center;gap:12px;padding:0 18px;box-shadow:0 1px 3px rgba(15,42,74,0.04), 0 8px 20px rgba(15,42,74,0.05)">
+      <svg width="21" height="21" viewBox="0 0 24 24"><polygon points="12,3 20,17 4,17" style="fill:none;stroke:#6B7686;stroke-width:1.4;stroke-linejoin:round"></polygon><polygon points="12,21 4,7 20,7" style="fill:none;stroke:#6B7686;stroke-width:1.4;stroke-linejoin:round"></polygon></svg>
+      <span style="flex:1;font-size:15px;font-weight:500;color:#4A5568">להתחבר יותר ליהדות</span>
+      <div style="width:22px;height:22px;border-radius:7px;border:1.5px solid #D7D2C6;background:#fff"></div>
+    </div>
+  </div>
+  <div style="margin-top:auto;padding:0 28px 58px">
+    <div style="height:54px;border-radius:16px;background:linear-gradient(160deg,#1B4270 0%, #0F2A4A 75%);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(15,42,74,0.2), 0 16px 34px rgba(15,42,74,0.4), inset 0 1px 0 rgba(255,255,255,0.16);position:relative;overflow:hidden">
+      <div style="position:absolute;top:0;bottom:0;width:36%;background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.2) 50%,rgba(255,255,255,0) 100%);animation:vshimmer 3.2s ease-in-out infinite"></div>
+      <span style="font-size:16px;font-weight:600;color:#fff">המשך</span>
+    </div>
+  </div>
+</div>
+</x-import>
+</div>
+
+<!-- ═══════════════ 2i QUIZ — רמת חיבור ═══════════════ -->
+<div class="dv-opt" id="2i">
+<div class="dv-olabel"><a class="dv-oid" href="#2i">2i</a>שאלון 4 — רמת החיבור לדת</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div dir="rtl" style="height:100%;box-sizing:border-box;display:flex;flex-direction:column;background:linear-gradient(180deg,#FCFAF6 0%, #F5F0E6 100%);font-family:'Heebo',sans-serif;padding:70px 0 0">
+  <div style="display:flex;align-items:center;gap:14px;padding:10px 24px 0">
+    <svg width="18" height="18" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" style="fill:none;stroke:#17273D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path></svg>
+    <div style="flex:1;display:flex;gap:5px">
+      <div style="flex:1;height:4px;border-radius:99px;background:linear-gradient(90deg,#DDBE7B,#B8934A)"></div>
+      <div style="flex:1;height:4px;border-radius:99px;background:linear-gradient(90deg,#DDBE7B,#B8934A)"></div>
+      <div style="flex:1;height:4px;border-radius:99px;background:linear-gradient(90deg,#DDBE7B,#B8934A)"></div>
+      <div style="flex:1;height:4px;border-radius:99px;background:linear-gradient(90deg,#DDBE7B,#B8934A)"></div>
+    </div>
+    <span style="font-size:12.5px;font-weight:600;color:#9AA3B2">4/4</span>
+  </div>
+  <div style="padding:38px 28px 0;display:flex;flex-direction:column;gap:8px;animation:vrise .6s ease-out both">
+    <div style="font-family:'David Libre',serif;font-weight:700;font-size:29px;line-height:1.3;color:#17273D">איך היית מגדיר את<br>החיבור שלך למסורת?</div>
+    <div style="font-size:14.5px;font-weight:300;color:#6B7686">אין תשובה נכונה — רק מה שמרגיש לך</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:11px;padding:28px 28px 0;animation:vrise .6s ease-out .1s both">
+    <div style="min-height:66px;border-radius:16px;background:linear-gradient(180deg,#FFFFFF,#FCF9F2);border:1.5px solid #E8E4DA;display:flex;flex-direction:column;justify-content:center;gap:1px;padding:12px 18px;box-shadow:0 1px 3px rgba(15,42,74,0.04), 0 8px 20px rgba(15,42,74,0.05)">
+      <span style="font-size:15px;font-weight:600;color:#17273D">שומר מצוות</span>
+      <span style="font-size:12.5px;font-weight:300;color:#8A93A3">תפילה והלכה הם חלק מהיום שלי</span>
+    </div>
+    <div style="min-height:66px;border-radius:16px;background:linear-gradient(170deg,#F0F5FC 0%, #E4EDF8 100%);border:2px solid #0F2A4A;display:flex;align-items:center;gap:12px;padding:12px 18px;box-shadow:0 3px 8px rgba(15,42,74,0.08), 0 14px 32px rgba(15,42,74,0.14), inset 0 1px 0 rgba(255,255,255,0.8)">
+      <div style="flex:1;display:flex;flex-direction:column;gap:1px">
+        <span style="font-size:15px;font-weight:700;color:#0F2A4A">מסורתי</span>
+        <span style="font-size:12.5px;font-weight:400;color:#5A6B82">שבת, חגים ורגעים חשובים</span>
+      </div>
+      <div style="width:22px;height:22px;border-radius:50%;background:linear-gradient(160deg,#1B4270,#0F2A4A);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 10px rgba(15,42,74,0.3)"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" style="fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"></path></svg></div>
+    </div>
+    <div style="min-height:66px;border-radius:16px;background:linear-gradient(180deg,#FFFFFF,#FCF9F2);border:1.5px solid #E8E4DA;display:flex;flex-direction:column;justify-content:center;gap:1px;padding:12px 18px;box-shadow:0 1px 3px rgba(15,42,74,0.04), 0 8px 20px rgba(15,42,74,0.05)">
+      <span style="font-size:15px;font-weight:600;color:#17273D">מתחזק</span>
+      <span style="font-size:12.5px;font-weight:300;color:#8A93A3">בתהליך של התקרבות והעמקה</span>
+    </div>
+    <div style="min-height:66px;border-radius:16px;background:linear-gradient(180deg,#FFFFFF,#FCF9F2);border:1.5px solid #E8E4DA;display:flex;flex-direction:column;justify-content:center;gap:1px;padding:12px 18px;box-shadow:0 1px 3px rgba(15,42,74,0.04), 0 8px 20px rgba(15,42,74,0.05)">
+      <span style="font-size:15px;font-weight:600;color:#17273D">סקרן ולומד</span>
+      <span style="font-size:12.5px;font-weight:300;color:#8A93A3">רוצה להבין ולהכיר יותר</span>
+    </div>
+  </div>
+  <div style="margin-top:auto;padding:0 28px 58px">
+    <div style="height:54px;border-radius:16px;background:linear-gradient(160deg,#1B4270 0%, #0F2A4A 75%);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(15,42,74,0.2), 0 16px 34px rgba(15,42,74,0.4), inset 0 1px 0 rgba(255,255,255,0.16);position:relative;overflow:hidden">
+      <div style="position:absolute;top:0;bottom:0;width:36%;background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.2) 50%,rgba(255,255,255,0) 100%);animation:vshimmer 3.2s ease-in-out infinite"></div>
+      <span style="font-size:16px;font-weight:600;color:#fff">סיום ההתאמה</span>
+    </div>
+  </div>
+</div>
+</x-import>
+</div>
+</div>
+
+<div class="dv-group"><span class="dv-gtitle">מנוי ותשלום</span><div class="dv-gline"></div></div>
+<div class="dv-opts">
+
+<!-- ═══════════════ 2j PAYWALL — תכניות ═══════════════ -->
+<div class="dv-opt" id="2j">
+<div class="dv-olabel"><a class="dv-oid" href="#2j">2j</a>Paywall — פרימיום (אחרי האונבורדינג)</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="402px,874px">
+<div dir="rtl" style="height:100%;box-sizing:border-box;display:flex;flex-direction:column;background:radial-gradient(130% 80% at 50% 0%, #22497A 0%, #123156 42%, #0C2340 70%, #081729 100%);font-family:'Heebo',sans-serif;padding:70px 24px 46px;position:relative;overflow:hidden">
+  <div style="position:absolute;top:-140px;left:50%;transform:translateX(-50%);width:480px;height:480px;border-radius:50%;background:radial-gradient(circle, rgba(210,178,108,0.2) 0%, rgba(210,178,108,0) 64%);animation:vglow 5s ease-in-out infinite"></div>
+  <div style="position:absolute;bottom:-160px;right:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle, rgba(34,73,122,0.5) 0%, rgba(34,73,122,0) 70%);animation:vdrift 12s ease-in-out infinite"></div>
+  <div style="display:flex;justify-content:flex-end;position:relative">
+    <div style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,0.12)">
+      <svg width="13" height="13" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" style="fill:none;stroke:rgba(255,255,255,0.7);stroke-width:2;stroke-linecap:round"></path></svg>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:2px;position:relative">
+    <div style="animation:vpulse 5s ease-in-out infinite">
+      <svg width="40" height="40" viewBox="0 0 24 24"><polygon points="12,2.6 20.2,16.8 3.8,16.8" style="fill:none;stroke:#DDBE7B;stroke-width:1.2;stroke-linejoin:round"></polygon><polygon points="12,21.4 3.8,7.2 20.2,7.2" style="fill:none;stroke:#DDBE7B;stroke-width:1.2;stroke-linejoin:round"></polygon></svg>
+    </div>
+    <div style="font-family:'David Libre',serif;font-weight:700;font-size:32px;color:#FAF8F4;text-align:center;line-height:1.25">וְאָהַבְתָ <span style="background:linear-gradient(160deg,#F3E3B4,#DDBE7B 50%,#B8934A);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">פרימיום</span></div>
+    <div style="font-size:14px;font-weight:300;color:rgba(250,248,244,0.7);text-align:center">היום היהודי שלך — מדויק, אישי ורגוע</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:12px;margin-top:24px;padding:0 6px;position:relative">
+    <div style="display:flex;align-items:center;gap:11px"><div style="width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,rgba(224,193,118,0.35),rgba(194,161,91,0.15));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.2)"><svg width="11" height="11" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" style="fill:none;stroke:#DDBE7B;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"></path></svg></div><span style="font-size:14.5px;color:rgba(250,248,244,0.92)">זמני תפילה וזמני היום מותאמים אישית</span></div>
+    <div style="display:flex;align-items:center;gap:11px"><div style="width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,rgba(224,193,118,0.35),rgba(194,161,91,0.15));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.2)"><svg width="11" height="11" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" style="fill:none;stroke:#DDBE7B;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"></path></svg></div><span style="font-size:14.5px;color:rgba(250,248,244,0.92)">תזכורות חכמות לשבת, חגים ותפילות</span></div>
+    <div style="display:flex;align-items:center;gap:11px"><div style="width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,rgba(224,193,118,0.35),rgba(194,161,91,0.15));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.2)"><svg width="11" height="11" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" style="fill:none;stroke:#DDBE7B;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"></path></svg></div><span style="font-size:14.5px;color:rgba(250,248,244,0.92)">תוכן יומי מלא — הלכה, מנהגים ותהילים</span></div>
+    <div style="display:flex;align-items:center;gap:11px"><div style="width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,rgba(224,193,118,0.35),rgba(194,161,91,0.15));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.2)"><svg width="11" height="11" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" style="fill:none;stroke:#DDBE7B;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"></path></svg></div><span style="font-size:14.5px;color:rgba(250,248,244,0.92)">חוויה נקייה, ללא פרסומות</span></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:12px;margin-top:26px;position:relative">
+    <div style="border-radius:18px;border:1.5px solid rgba(221,190,123,0.9);background:linear-gradient(170deg,rgba(255,255,255,0.1),rgba(255,255,255,0.04));padding:16px 18px;position:relative;display:flex;align-items:center;gap:14px;box-shadow:0 3px 8px rgba(0,0,0,0.2), 0 18px 40px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.14), 0 0 30px rgba(221,190,123,0.12)">
+      <div style="position:absolute;top:-11px;right:16px;background:linear-gradient(135deg,#E0C176,#B8934A);color:#0F2A4A;font-size:11.5px;font-weight:700;border-radius:99px;padding:3px 12px;box-shadow:0 6px 16px rgba(184,147,74,0.4);animation:vfloat2 4s ease-in-out infinite">3 ימי ניסיון חינם</div>
+      <div style="width:21px;height:21px;border-radius:50%;border:2px solid #DDBE7B;display:flex;align-items:center;justify-content:center;flex-shrink:0"><div style="width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,#E0C176,#B8934A)"></div></div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:1px">
+        <span style="font-size:16px;font-weight:700;color:#FAF8F4">שנתי</span>
+        <span style="font-size:12.5px;color:rgba(250,248,244,0.65)">רק ‏12.50 ₪ לחודש · חיסכון של 37%</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0">
+        <span style="font-size:18px;font-weight:700;color:#FAF8F4">149.90 ₪</span>
+        <span style="font-size:11.5px;color:rgba(250,248,244,0.55)">לשנה</span>
+      </div>
+    </div>
+    <div style="border-radius:18px;border:1px solid rgba(255,255,255,0.16);background:linear-gradient(170deg,rgba(255,255,255,0.05),rgba(255,255,255,0.02));padding:16px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 24px rgba(0,0,0,0.2)">
+      <div style="width:21px;height:21px;border-radius:50%;border:2px solid rgba(255,255,255,0.35);flex-shrink:0"></div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:1px">
+        <span style="font-size:16px;font-weight:600;color:rgba(250,248,244,0.9)">חודשי</span>
+        <span style="font-size:12.5px;color:rgba(250,248,244,0.55)">גמיש, ללא התחייבות</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0">
+        <span style="font-size:18px;font-weight:700;color:rgba(250,248,244,0.9)">19.90 ₪</span>
+        <span style="font-size:11.5px;color:rgba(250,248,244,0.55)">לחודש</span>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:auto;display:flex;flex-direction:column;gap:12px;position:relative">
+    <div style="height:56px;border-radius:16px;background:linear-gradient(135deg,#E8CD88 0%, #D2B26C 40%, #B08A42 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(184,147,74,0.35), 0 18px 40px rgba(184,147,74,0.45), inset 0 1.5px 0 rgba(255,255,255,0.55);position:relative;overflow:hidden">
+      <div style="position:absolute;top:0;bottom:0;width:38%;background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.5) 50%,rgba(255,255,255,0) 100%);animation:vshimmer 2.8s ease-in-out infinite"></div>
+      <span style="font-size:16.5px;font-weight:700;color:#0F2A4A">התחל 3 ימים בחינם</span>
+    </div>
+    <div style="font-size:12px;color:rgba(250,248,244,0.55);text-align:center">ללא חיוב עד תום תקופת הניסיון · ביטול בכל עת</div>
+    <div style="display:flex;justify-content:center;gap:18px;font-size:11.5px;color:rgba(250,248,244,0.4)">
+      <span>תנאי שימוש</span><span>·</span><span>מדיניות פרטיות</span><span>·</span><span>שחזור רכישה</span>
+    </div>
+  </div>
+</div>
+</x-import>
+</div>
+
+<!-- ═══════════════ 2k PAYWALL — השוואה ═══════════════ -->
+<div class="dv-opt" id="2k">
+<div class="dv-olabel"><a class="dv-oid" href="#2k">2k</a>Paywall — השוואת חינם / פרימיום (מתוך ההגדרות)</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div dir="rtl" style="height:100%;box-sizing:border-box;display:flex;flex-direction:column;background:linear-gradient(180deg,#FCFAF6 0%, #F5F0E6 100%);font-family:'Heebo',sans-serif;padding:70px 24px 46px">
+  <div style="display:flex;justify-content:flex-end">
+    <div style="width:32px;height:32px;border-radius:50%;background:rgba(15,42,74,0.06);display:flex;align-items:center;justify-content:center">
+      <svg width="13" height="13" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" style="fill:none;stroke:#6B7686;stroke-width:2;stroke-linecap:round"></path></svg>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px;animation:vrise .6s ease-out both">
+    <div style="font-family:'David Libre',serif;font-weight:700;font-size:29px;line-height:1.3;color:#17273D">בחר את החוויה<br>המלאה</div>
+    <div style="font-size:14.5px;font-weight:300;color:#6B7686">כל מה שפרימיום פותח עבורך</div>
+  </div>
+  <div style="margin-top:22px;border-radius:20px;background:linear-gradient(180deg,#FFFFFF,#FDFAF4);border:1px solid #ECE7DC;overflow:hidden;box-shadow:0 2px 6px rgba(15,42,74,0.05), 0 20px 44px rgba(15,42,74,0.1);animation:vrise .6s ease-out .1s both">
+    <div style="display:grid;grid-template-columns:1fr 64px 84px;align-items:center;padding:13px 18px;background:linear-gradient(180deg,#FAF8F4,#F5F1E8);border-bottom:1px solid #F0EBE0">
+      <span style="font-size:12.5px;font-weight:600;color:#9AA3B2"></span>
+      <span style="font-size:12.5px;font-weight:600;color:#9AA3B2;text-align:center">חינם</span>
+      <div style="display:flex;align-items:center;justify-content:center;gap:5px;background:linear-gradient(135deg,rgba(224,193,118,0.32),rgba(194,161,91,0.16));border-radius:99px;padding:5px 0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.6)">
+        <svg width="11" height="11" viewBox="0 0 24 24"><polygon points="12,2.6 20.2,16.8 3.8,16.8" style="fill:none;stroke:#A9873F;stroke-width:1.8;stroke-linejoin:round"></polygon><polygon points="12,21.4 3.8,7.2 20.2,7.2" style="fill:none;stroke:#A9873F;stroke-width:1.8;stroke-linejoin:round"></polygon></svg>
+        <span style="font-size:12px;font-weight:700;color:#A9873F">פרימיום</span>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 64px 84px;align-items:center;padding:14px 18px;border-bottom:1px solid #F5F1E8"><span style="font-size:14px;color:#17273D">זמני היום לפי מיקום</span><div style="display:flex;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" style="fill:none;stroke:#9AA3B2;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"></path></svg></div><div style="display:flex;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" style="fill:none;stroke:#C2A15B;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"></path></svg></div></div>
+    <div style="display:grid;grid-template-columns:1fr 64px 84px;align-items:center;padding:14px 18px;border-bottom:1px solid #F5F1E8"><span style="font-size:14px;color:#17273D">תזכורות חכמות</span><div style="display:flex;justify-content:center"><svg width="13" height="13" viewBox="0 0 24 24"><path d="M6 12h12" style="fill:none;stroke:#D7D2C6;stroke-width:2.4;stroke-linecap:round"></path></svg></div><div style="display:flex;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" style="fill:none;stroke:#C2A15B;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"></path></svg></div></div>
+    <div style="display:grid;grid-template-columns:1fr 64px 84px;align-items:center;padding:14px 18px;border-bottom:1px solid #F5F1E8"><span style="font-size:14px;color:#17273D">תוכן יומי מלא</span><div style="display:flex;justify-content:center"><svg width="13" height="13" viewBox="0 0 24 24"><path d="M6 12h12" style="fill:none;stroke:#D7D2C6;stroke-width:2.4;stroke-linecap:round"></path></svg></div><div style="display:flex;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" style="fill:none;stroke:#C2A15B;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"></path></svg></div></div>
+    <div style="display:grid;grid-template-columns:1fr 64px 84px;align-items:center;padding:14px 18px;border-bottom:1px solid #F5F1E8"><span style="font-size:14px;color:#17273D">התראות שבת וחגים</span><div style="display:flex;justify-content:center"><svg width="13" height="13" viewBox="0 0 24 24"><path d="M6 12h12" style="fill:none;stroke:#D7D2C6;stroke-width:2.4;stroke-linecap:round"></path></svg></div><div style="display:flex;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" style="fill:none;stroke:#C2A15B;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"></path></svg></div></div>
+    <div style="display:grid;grid-template-columns:1fr 64px 84px;align-items:center;padding:14px 18px;border-bottom:1px solid #F5F1E8"><span style="font-size:14px;color:#17273D">תהילים וקריאת שמע</span><div style="display:flex;justify-content:center"><svg width="13" height="13" viewBox="0 0 24 24"><path d="M6 12h12" style="fill:none;stroke:#D7D2C6;stroke-width:2.4;stroke-linecap:round"></path></svg></div><div style="display:flex;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" style="fill:none;stroke:#C2A15B;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"></path></svg></div></div>
+    <div style="display:grid;grid-template-columns:1fr 64px 84px;align-items:center;padding:14px 18px"><span style="font-size:14px;color:#17273D">ללא פרסומות</span><div style="display:flex;justify-content:center"><svg width="13" height="13" viewBox="0 0 24 24"><path d="M6 12h12" style="fill:none;stroke:#D7D2C6;stroke-width:2.4;stroke-linecap:round"></path></svg></div><div style="display:flex;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" style="fill:none;stroke:#C2A15B;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"></path></svg></div></div>
+  </div>
+  <div style="margin-top:18px;border-radius:16px;background:linear-gradient(135deg,rgba(224,193,118,0.18),rgba(194,161,91,0.08));border:1px solid rgba(194,161,91,0.3);padding:13px 16px;display:flex;align-items:center;gap:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.6)">
+    <div style="animation:vpulse 4s ease-in-out infinite"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="12,2 14.4,9.6 22,12 14.4,14.4 12,22 9.6,14.4 2,12 9.6,9.6" style="fill:#C2A15B"></polygon></svg></div>
+    <span style="font-size:13px;color:#7A6534;line-height:1.5">מתחילים עם <b>3 ימי ניסיון חינם</b> — בלי חיוב ובלי התחייבות</span>
+  </div>
+  <div style="margin-top:auto;display:flex;flex-direction:column;gap:12px">
+    <div style="height:56px;border-radius:16px;background:linear-gradient(160deg,#1B4270 0%, #0F2A4A 75%);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(15,42,74,0.2), 0 18px 38px rgba(15,42,74,0.38), inset 0 1px 0 rgba(255,255,255,0.16);position:relative;overflow:hidden">
+      <div style="position:absolute;top:0;bottom:0;width:36%;background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.2) 50%,rgba(255,255,255,0) 100%);animation:vshimmer 3s ease-in-out infinite"></div>
+      <span style="font-size:16.5px;font-weight:700;color:#fff">שדרג לפרימיום</span>
+    </div>
+    <div style="font-size:13.5px;font-weight:500;color:#8A93A3;text-align:center">אמשיך בחינם בינתיים</div>
+  </div>
+</div>
+</x-import>
+</div>
+
+<!-- ═══════════════ 2l LOCATION ═══════════════ -->
+<div class="dv-opt" id="2l">
+<div class="dv-olabel"><a class="dv-oid" href="#2l">2l</a>בחירת מיקום</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div dir="rtl" style="height:100%;box-sizing:border-box;display:flex;flex-direction:column;background:linear-gradient(180deg,#FCFAF6 0%, #F5F0E6 100%);font-family:'Heebo',sans-serif;padding:70px 24px 46px">
+  <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;animation:vrise .6s ease-out both">
+    <div style="font-family:'David Libre',serif;font-weight:700;font-size:29px;line-height:1.3;color:#17273D">איפה אתה נמצא?</div>
+    <div style="font-size:14.5px;font-weight:300;color:#6B7686;line-height:1.55">זמני התפילה והיום מחושבים בדיוק לפי המיקום שלך</div>
+  </div>
+  <div style="margin-top:22px;height:58px;border-radius:16px;background:linear-gradient(160deg,#1B4270 0%, #0F2A4A 75%);display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 3px 8px rgba(15,42,74,0.2), 0 16px 34px rgba(15,42,74,0.38), inset 0 1px 0 rgba(255,255,255,0.16);position:relative;overflow:hidden;animation:vrise .6s ease-out .05s both">
+    <div style="position:absolute;top:0;bottom:0;width:36%;background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.2) 50%,rgba(255,255,255,0) 100%);animation:vshimmer 3.2s ease-in-out infinite"></div>
+    <svg width="19" height="19" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" style="fill:none;stroke:#DDBE7B;stroke-width:1.7"></circle><circle cx="12" cy="12" r="2.2" style="fill:#DDBE7B"></circle><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5" style="fill:none;stroke:#DDBE7B;stroke-width:1.7;stroke-linecap:round"></path></svg>
+    <span style="font-size:15.5px;font-weight:600;color:#fff">אתר אותי אוטומטית</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;margin:22px 0 16px">
+    <div style="flex:1;height:1px;background:#E8E4DA"></div>
+    <span style="font-size:12.5px;color:#9AA3B2">או בחר עיר</span>
+    <div style="flex:1;height:1px;background:#E8E4DA"></div>
+  </div>
+  <div style="height:50px;border-radius:14px;background:linear-gradient(180deg,#FFFFFF,#FDFAF4);border:1px solid #E8E4DA;display:flex;align-items:center;gap:10px;padding:0 16px;box-shadow:inset 0 2px 4px rgba(15,42,74,0.03), 0 6px 16px rgba(15,42,74,0.05)">
+    <svg width="17" height="17" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" style="fill:none;stroke:#9AA3B2;stroke-width:1.8"></circle><path d="M15.8 15.8L20 20" style="fill:none;stroke:#9AA3B2;stroke-width:1.8;stroke-linecap:round"></path></svg>
+    <span style="font-size:14.5px;color:#9AA3B2">חפש עיר…</span>
+  </div>
+  <div style="margin-top:16px;border-radius:18px;background:linear-gradient(180deg,#FFFFFF,#FDFAF4);border:1px solid #ECE7DC;overflow:hidden;box-shadow:0 2px 6px rgba(15,42,74,0.04), 0 16px 36px rgba(15,42,74,0.08)">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:15px 18px;background:linear-gradient(170deg,#F0F5FC,#E4EDF8)">
+      <div style="display:flex;align-items:center;gap:11px">
+        <svg width="17" height="17" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z" style="fill:none;stroke:#0F2A4A;stroke-width:1.7"></path><circle cx="12" cy="10" r="2.4" style="fill:none;stroke:#0F2A4A;stroke-width:1.7"></circle></svg>
+        <span style="font-size:15px;font-weight:700;color:#0F2A4A">ירושלים</span>
+      </div>
+      <div style="width:22px;height:22px;border-radius:50%;background:linear-gradient(160deg,#1B4270,#0F2A4A);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(15,42,74,0.3)"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" style="fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"></path></svg></div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-top:1px solid #F5F1E8"><span style="font-size:15px;color:#4A5568">תל אביב–יפו</span></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-top:1px solid #F5F1E8"><span style="font-size:15px;color:#4A5568">בני ברק</span></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-top:1px solid #F5F1E8"><span style="font-size:15px;color:#4A5568">חיפה</span></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-top:1px solid #F5F1E8"><span style="font-size:15px;color:#4A5568">באר שבע</span></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-top:1px solid #F5F1E8"><span style="font-size:15px;color:#4A5568">ניו יורק</span></div>
+  </div>
+  <div style="margin-top:auto">
+    <div style="height:54px;border-radius:16px;background:linear-gradient(160deg,#1B4270 0%, #0F2A4A 75%);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(15,42,74,0.2), 0 16px 34px rgba(15,42,74,0.4), inset 0 1px 0 rgba(255,255,255,0.16)">
+      <span style="font-size:16px;font-weight:600;color:#fff">המשך</span>
+    </div>
+  </div>
+</div>
+</x-import>
+</div>
+</div>
+
+<div class="dv-group"><span class="dv-gtitle">מסכי ליבה</span><div class="dv-gline"></div></div>
+<div class="dv-opts">
+
+<!-- ═══════════════ 2m HOME ═══════════════ -->
+<div class="dv-opt" id="2m">
+<div class="dv-olabel"><a class="dv-oid" href="#2m">2m</a>מסך הבית</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="402px,874px">
+<div dir="rtl" style="height:100%;box-sizing:border-box;display:flex;flex-direction:column;background:linear-gradient(180deg,#FBF9F5 0%, #F4EFE5 100%);font-family:'Heebo',sans-serif;position:relative">
+  <div style="flex:1;overflow:hidden;display:flex;flex-direction:column">
+    <div style="background:radial-gradient(140% 120% at 80% 0%, #22497A 0%, #123156 48%, #0C2340 100%);border-radius:0 0 30px 30px;padding:72px 24px 20px;position:relative;overflow:hidden;box-shadow:0 4px 10px rgba(15,42,74,0.12), 0 22px 48px rgba(15,42,74,0.28)">
+      <div style="position:absolute;top:-90px;left:-40px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle, rgba(210,178,108,0.2) 0%, rgba(210,178,108,0) 66%);animation:vdrift 10s ease-in-out infinite"></div>
+      <div style="position:absolute;bottom:-60px;right:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle, rgba(34,73,122,0.55) 0%, rgba(34,73,122,0) 70%);animation:vdrift 13s ease-in-out 1s infinite reverse"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;position:relative">
+        <div style="display:flex;align-items:center;gap:7px;background:rgba(255,255,255,0.1);border-radius:99px;padding:6px 13px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.12)">
+          <svg width="13" height="13" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z" style="fill:none;stroke:#DDBE7B;stroke-width:1.8"></path><circle cx="12" cy="10" r="2.2" style="fill:none;stroke:#DDBE7B;stroke-width:1.8"></circle></svg>
+          <span style="font-size:12.5px;font-weight:500;color:rgba(255,255,255,0.9)">ירושלים</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-family:'David Libre',serif;font-weight:700;font-size:16px;color:rgba(250,248,244,0.85)">וְאָהַבְתָ</span>
+          <div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,0.12)">
+            <svg width="17" height="17" viewBox="0 0 24 24"><path d="M6.5 16v-5.5a5.5 5.5 0 0 1 11 0V16l1.6 2.6H4.9L6.5 16z" style="fill:none;stroke:rgba(255,255,255,0.85);stroke-width:1.6;stroke-linejoin:round"></path><path d="M10.2 21a2 2 0 0 0 3.6 0" style="fill:none;stroke:rgba(255,255,255,0.85);stroke-width:1.6;stroke-linecap:round"></path></svg>
+            <div style="position:absolute;top:7px;left:8px;width:7px;height:7px;border-radius:50%;background:#DDBE7B;border:1.5px solid #0F2A4A;animation:vpulse 2.5s ease-in-out infinite"></div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:16px;position:relative">
+        <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:27px;color:#FAF8F4;text-shadow:0 2px 12px rgba(0,0,0,0.2)">י״ז בתמוז תשפ״ו</div>
+        <div style="font-size:13px;font-weight:300;color:rgba(250,248,244,0.65);margin-top:2px">יום חמישי · 2 ביולי 2026</div>
+        <div style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,rgba(224,193,118,0.24),rgba(194,161,91,0.12));border:1px solid rgba(221,190,123,0.35);border-radius:99px;padding:4px 12px;margin-top:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.1)">
+          <svg width="12" height="12" viewBox="0 0 24 24"><path d="M12 6c-2.1-1.5-5-2-8-2v14c3 0 5.9.5 8 2 2.1-1.5 5-2 8-2V4c-3 0-5.9.5-8 2z" style="fill:none;stroke:#DDBE7B;stroke-width:1.6;stroke-linejoin:round"></path><path d="M12 6v14" style="fill:none;stroke:#DDBE7B;stroke-width:1.6"></path></svg>
+          <span style="font-size:12px;font-weight:600;color:#DDBE7B">פרשת פינחס</span>
+        </div>
+      </div>
+      <div style="margin-top:16px;background:linear-gradient(170deg,rgba(255,255,255,0.12),rgba(255,255,255,0.05));border:1px solid rgba(255,255,255,0.14);border-radius:18px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;position:relative;box-shadow:0 12px 28px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.14)">
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <span style="font-size:12px;font-weight:500;color:rgba(250,248,244,0.6)">הזמן הבא</span>
+          <span style="font-size:19px;font-weight:700;color:#FAF8F4">מנחה גדולה · 13:23</span>
+        </div>
+        <div style="background:linear-gradient(135deg,rgba(224,193,118,0.3),rgba(194,161,91,0.16));border-radius:12px;padding:7px 13px;animation:vpulse 3.5s ease-in-out infinite;box-shadow:inset 0 1px 0 rgba(255,255,255,0.15)">
+          <span style="font-size:13px;font-weight:700;color:#DDBE7B">בעוד 36 דק׳</span>
+        </div>
+      </div>
+    </div>
+    <div style="padding:18px 0 0;display:flex;flex-direction:column;gap:18px;overflow:hidden">
+      <div style="display:flex;flex-direction:column;gap:10px;animation:vrise .6s ease-out .1s both">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;padding:0 24px">
+          <span style="font-size:15.5px;font-weight:700;color:#17273D">זמני היום</span>
+          <span style="font-size:12.5px;font-weight:500;color:#A9873F">הכול</span>
+        </div>
+        <div style="display:flex;gap:9px;padding:0 24px;overflow:hidden">
+          <div style="flex-shrink:0;background:linear-gradient(180deg,#FFFFFF,#FDFAF4);border:1px solid #ECE7DC;border-radius:14px;padding:10px 13px;display:flex;flex-direction:column;gap:2px;align-items:center;min-width:74px;box-shadow:0 1px 3px rgba(15,42,74,0.04), 0 8px 18px rgba(15,42,74,0.06)">
+            <span style="font-size:11px;color:#8A93A3">עלות השחר</span><span style="font-size:15.5px;font-weight:700;color:#17273D">04:12</span>
+          </div>
+          <div style="flex-shrink:0;background:linear-gradient(180deg,#FFFFFF,#FDFAF4);border:1px solid #ECE7DC;border-radius:14px;padding:10px 13px;display:flex;flex-direction:column;gap:2px;align-items:center;min-width:74px;box-shadow:0 1px 3px rgba(15,42,74,0.04), 0 8px 18px rgba(15,42,74,0.06)">
+            <span style="font-size:11px;color:#8A93A3">הנץ החמה</span><span style="font-size:15.5px;font-weight:700;color:#17273D">05:40</span>
+          </div>
+          <div style="flex-shrink:0;background:linear-gradient(180deg,#FFFFFF,#FDFAF4);border:1px solid #ECE7DC;border-radius:14px;padding:10px 13px;display:flex;flex-direction:column;gap:2px;align-items:center;min-width:74px;box-shadow:0 1px 3px rgba(15,42,74,0.04), 0 8px 18px rgba(15,42,74,0.06)">
+            <span style="font-size:11px;color:#8A93A3">סוף ק״ש</span><span style="font-size:15.5px;font-weight:700;color:#17273D">09:13</span>
+          </div>
+          <div style="flex-shrink:0;background:linear-gradient(160deg,#1B4270,#0F2A4A);border-radius:14px;padding:10px 13px;display:flex;flex-direction:column;gap:2px;align-items:center;min-width:74px;box-shadow:0 3px 8px rgba(15,42,74,0.18), 0 12px 26px rgba(15,42,74,0.3), inset 0 1px 0 rgba(255,255,255,0.14)">
+            <span style="font-size:11px;color:rgba(255,255,255,0.65)">חצות</span><span style="font-size:15.5px;font-weight:700;color:#fff">12:47</span>
+          </div>
+          <div style="flex-shrink:0;background:linear-gradient(180deg,#FFFFFF,#FDFAF4);border:1px solid #ECE7DC;border-radius:14px;padding:10px 13px;display:flex;flex-direction:column;gap:2px;align-items:center;min-width:74px;box-shadow:0 1px 3px rgba(15,42,74,0.04), 0 8px 18px rgba(15,42,74,0.06)">
+            <span style="font-size:11px;color:#8A93A3">שקיעה</span><span style="font-size:15.5px;font-weight:700;color:#17273D">19:47</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;padding:0 24px;animation:vrise .6s ease-out .2s both">
+        <span style="font-size:15.5px;font-weight:700;color:#17273D">תפילות מומלצות</span>
+        <div style="display:flex;gap:10px">
+          <div style="flex:1;background:linear-gradient(180deg,#FFFFFF,#FDFAF4);border:1px solid #ECE7DC;border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:0 1px 3px rgba(15,42,74,0.04), 0 10px 22px rgba(15,42,74,0.07)">
+            <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="13" r="4" style="fill:none;stroke:#C2A15B;stroke-width:1.7"></circle><path d="M12 4.5v2.3M4.5 13h2.3M17.2 13h2.3M6.6 7.6l1.7 1.7M17.4 7.6l-1.7 1.7" style="fill:none;stroke:#C2A15B;stroke-width:1.7;stroke-linecap:round"></path></svg>
+            <span style="font-size:12.5px;color:#8A93A3">שחרית</span><span style="font-size:16px;font-weight:700;color:#17273D">06:30</span>
+          </div>
+          <div style="flex:1;background:linear-gradient(180deg,#FFFFFF,#FDFAF4);border:1px solid #ECE7DC;border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:0 1px 3px rgba(15,42,74,0.04), 0 10px 22px rgba(15,42,74,0.07)">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 16.5h16M8.2 16.5a3.8 3.8 0 0 1 7.6 0" style="fill:none;stroke:#C2A15B;stroke-width:1.7;stroke-linecap:round"></path><path d="M12 8.5v2M6 10.5l1.4 1.4M18 10.5l-1.4 1.4" style="fill:none;stroke:#C2A15B;stroke-width:1.7;stroke-linecap:round"></path></svg>
+            <span style="font-size:12.5px;color:#8A93A3">מנחה</span><span style="font-size:16px;font-weight:700;color:#17273D">19:10</span>
+          </div>
+          <div style="flex:1;background:linear-gradient(180deg,#FFFFFF,#FDFAF4);border:1px solid #ECE7DC;border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:0 1px 3px rgba(15,42,74,0.04), 0 10px 22px rgba(15,42,74,0.07)">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path d="M19.5 14A8 8 0 1 1 10 4.5 6.5 6.5 0 0 0 19.5 14z" style="fill:none;stroke:#C2A15B;stroke-width:1.7;stroke-linejoin:round"></path></svg>
+            <span style="font-size:12.5px;color:#8A93A3">ערבית</span><span style="font-size:16px;font-weight:700;color:#17273D">20:20</span>
+          </div>
+        </div>
+      </div>
+      <div style="padding:0 24px;display:flex;flex-direction:column;gap:10px;animation:vrise .6s ease-out .3s both">
+        <div style="background:linear-gradient(150deg,#FCF7EA 0%, #F5EBD3 100%);border:1px solid rgba(194,161,91,0.35);border-top:2.5px solid #DDBE7B;border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:7px;position:relative;overflow:hidden;box-shadow:0 2px 6px rgba(169,135,63,0.08), 0 16px 34px rgba(169,135,63,0.14), inset 0 1px 0 rgba(255,255,255,0.7)">
+          <div style="position:absolute;top:-40px;left:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle, rgba(210,178,108,0.22) 0%, rgba(210,178,108,0) 70%);animation:vglow 5s ease-in-out infinite"></div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="background:linear-gradient(135deg,rgba(224,193,118,0.35),rgba(194,161,91,0.18));color:#A9873F;font-size:11px;font-weight:700;border-radius:99px;padding:3px 10px">הרגע היומי</span>
+            <span style="font-size:11px;color:#B0A585">2 דק׳ קריאה</span>
+          </div>
+          <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:18px;color:#17273D;line-height:1.35">ברכות השחר — להתחיל את היום בתודה</div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <span style="font-size:13px;font-weight:600;color:#A9873F">לקריאה</span>
+            <svg width="13" height="13" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" style="fill:none;stroke:#A9873F;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path></svg>
+          </div>
+        </div>
+        <div style="background:linear-gradient(180deg,#FFFFFF,#FDFAF4);border:1px solid #ECE7DC;border-radius:16px;padding:13px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 3px rgba(15,42,74,0.04), 0 10px 22px rgba(15,42,74,0.07)">
+          <div style="width:38px;height:38px;border-radius:12px;background:linear-gradient(170deg,#F0F5FC,#E4EDF8);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.8)">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path d="M6.5 16v-5.5a5.5 5.5 0 0 1 11 0V16l1.6 2.6H4.9L6.5 16z" style="fill:none;stroke:#0F2A4A;stroke-width:1.6;stroke-linejoin:round"></path><path d="M10.2 21a2 2 0 0 0 3.6 0" style="fill:none;stroke:#0F2A4A;stroke-width:1.6;stroke-linecap:round"></path></svg>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:1px">
+            <span style="font-size:14.5px;font-weight:600;color:#17273D">התזכורות שלי</span>
+            <span style="font-size:12px;color:#8A93A3">5 תזכורות פעילות</span>
+          </div>
+          <svg width="15" height="15" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" style="fill:none;stroke:#B7BCC7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="background:rgba(255,255,255,0.92);border-top:1px solid #ECE7DC;display:flex;padding:10px 10px 26px;backdrop-filter:blur(10px);box-shadow:0 -10px 30px rgba(15,42,74,0.06)">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+      <svg width="21" height="21" viewBox="0 0 24 24"><path d="M4.5 11l7.5-6.5L19.5 11v8a1 1 0 0 1-1 1h-4.6v-5.6h-3.8V20H5.5a1 1 0 0 1-1-1z" style="fill:none;stroke:#0F2A4A;stroke-width:1.8;stroke-linejoin:round"></path></svg>
+      <span style="font-size:10.5px;font-weight:700;color:#0F2A4A">בית</span>
+      <div style="width:4px;height:4px;border-radius:50%;background:#C2A15B"></div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+      <svg width="21" height="21" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" style="fill:none;stroke:#9AA3B2;stroke-width:1.8"></circle><path d="M12 7.5V12l3 2" style="fill:none;stroke:#9AA3B2;stroke-width:1.8;stroke-linecap:round"></path></svg>
+      <span style="font-size:10.5px;font-weight:500;color:#9AA3B2">זמנים</span>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+      <svg width="21" height="21" viewBox="0 0 24 24"><rect x="10" y="10.5" width="4" height="9.5" rx="1.4" style="fill:none;stroke:#9AA3B2;stroke-width:1.6"></rect><path d="M12 3.4c1.5 1.9 2.3 3 2.3 4.1a2.3 2.3 0 1 1-4.6 0c0-1.1.8-2.2 2.3-4.1z" style="fill:none;stroke:#9AA3B2;stroke-width:1.6;stroke-linejoin:round"></path></svg>
+      <span style="font-size:10.5px;font-weight:500;color:#9AA3B2">שבת וחג</span>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+      <svg width="21" height="21" viewBox="0 0 24 24"><path d="M12 6c-2.1-1.5-5-2-8-2v14c3 0 5.9.5 8 2 2.1-1.5 5-2 8-2V4c-3 0-5.9.5-8 2z" style="fill:none;stroke:#9AA3B2;stroke-width:1.6;stroke-linejoin:round"></path><path d="M12 6v14" style="fill:none;stroke:#9AA3B2;stroke-width:1.6"></path></svg>
+      <span style="font-size:10.5px;font-weight:500;color:#9AA3B2">תוכן</span>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+      <svg width="21" height="21" viewBox="0 0 24 24"><path d="M4 7.5h16M4 12h16M4 16.5h16" style="fill:none;stroke:#9AA3B2;stroke-width:1.8;stroke-linecap:round"></path><circle cx="9" cy="7.5" r="2" style="fill:#FAF8F4;stroke:#9AA3B2;stroke-width:1.8"></circle><circle cx="15" cy="12" r="2" style="fill:#FAF8F4;stroke:#9AA3B2;stroke-width:1.8"></circle><circle cx="7.5" cy="16.5" r="2" style="fill:#FAF8F4;stroke:#9AA3B2;stroke-width:1.8"></circle></svg>
+      <span style="font-size:10.5px;font-weight:500;color:#9AA3B2">הגדרות</span>
+    </div>
+  </div>
+</div>
+</x-import>
+</div>
+
+<!-- ═══════════════ 2n ZMANIM ═══════════════ -->
+<div class="dv-opt" id="2n">
+<div class="dv-olabel"><a class="dv-oid" href="#2n">2n</a>זמני תפילה וזמני היום</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div dir="rtl" style="height:100%;box-sizing:border-box;display:flex;flex-direction:column;background:linear-gradient(180deg,#FBF9F5 0%, #F4EFE5 100%);font-family:'Heebo',sans-serif;position:relative">
+  <div style="flex:1;overflow:hidden;display:flex;flex-direction:column;padding:70px 0 0">
+    <div style="padding:12px 24px 0;display:flex;flex-direction:column;gap:4px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div style="font-family:'David Libre',serif;font-weight:700;font-size:28px;color:#17273D">זמני היום</div>
+        <div style="display:flex;align-items:center;gap:6px;background:linear-gradient(180deg,#FFFFFF,#FDFAF4);border:1px solid #ECE7DC;border-radius:99px;padding:6px 12px;box-shadow:0 6px 14px rgba(15,42,74,0.06)">
+          <svg width="12" height="12" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z" style="fill:none;stroke:#0F2A4A;stroke-width:1.8"></path><circle cx="12" cy="10" r="2.2" style="fill:none;stroke:#0F2A4A;stroke-width:1.8"></circle></svg>
+          <span style="font-size:12px;font-weight:600;color:#0F2A4A">ירושלים</span>
+        </div>
+      </div>
+      <div style="font-size:13px;font-weight:300;color:#8A93A3">י״ז בתמוז תשפ״ו · יום חמישי, 2 ביולי</div>
+    </div>
+    <div style="display:flex;gap:6px;background:#EDE8DC;border-radius:14px;padding:4px;margin:16px 24px 0;box-shadow:inset 0 2px 5px rgba(15,42,74,0.05)">
+      <div style="flex:1;height:36px;border-radius:11px;background:linear-gradient(180deg,#FFFFFF,#FDFAF4);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(15,42,74,0.1), inset 0 1px 0 rgba(255,255,255,0.9)"><span style="font-size:13.5px;font-weight:700;color:#0F2A4A">היום</span></div>
+      <div style="flex:1;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center"><span style="font-size:13.5px;font-weight:500;color:#8A93A3">מחר</span></div>
+      <div style="flex:1;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center"><span style="font-size:13.5px;font-weight:500;color:#8A93A3">השבוע</span></div>
+    </div>
+    <div style="flex:1;overflow:auto;padding:16px 24px 20px">
+      <div style="border-radius:20px;background:linear-gradient(180deg,#FFFFFF,#FDFAF4);border:1px solid #ECE7DC;overflow:hidden;box-shadow:0 2px 6px rgba(15,42,74,0.05), 0 20px 44px rgba(15,42,74,0.1)">
+        <div style="display:flex;align-items:center;gap:13px;padding:13px 18px;opacity:0.45">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 17h16M12 13a4 4 0 0 1 4 4H8a4 4 0 0 1 4-4z" style="fill:none;stroke:#8A93A3;stroke-width:1.6;stroke-linecap:round"></path><path d="M12 5v3M5.5 8.5L7 10M18.5 8.5L17 10" style="fill:none;stroke:#8A93A3;stroke-width:1.6;stroke-linecap:round"></path></svg>
+          <span style="flex:1;font-size:14.5px;color:#17273D">עלות השחר</span><span style="font-size:15.5px;font-weight:700;color:#17273D">04:12</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:13px;padding:13px 18px;border-top:1px solid #F5F1E8;opacity:0.45">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 16.5h16M8.2 16.5a3.8 3.8 0 0 1 7.6 0" style="fill:none;stroke:#8A93A3;stroke-width:1.6;stroke-linecap:round"></path><path d="M12 8.5v2M6 10.5l1.4 1.4M18 10.5l-1.4 1.4" style="fill:none;stroke:#8A93A3;stroke-width:1.6;stroke-linecap:round"></path></svg>
+          <span style="flex:1;font-size:14.5px;color:#17273D">הנץ החמה</span><span style="font-size:15.5px;font-weight:700;color:#17273D">05:40</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:13px;padding:13px 18px;border-top:1px solid #F5F1E8;opacity:0.45">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 6c-2.1-1.5-5-2-8-2v14c3 0 5.9.5 8 2 2.1-1.5 5-2 8-2V4c-3 0-5.9.5-8 2z" style="fill:none;stroke:#8A93A3;stroke-width:1.5;stroke-linejoin:round"></path><path d="M12 6v14" style="fill:none;stroke:#8A93A3;stroke-width:1.5"></path></svg>
+          <span style="flex:1;font-size:14.5px;color:#17273D">סוף זמן ק״ש (מג״א)</span><span style="font-size:15.5px;font-weight:700;color:#17273D">08:29</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:13px;padding:13px 18px;border-top:1px solid #F5F1E8;opacity:0.45">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 6c-2.1-1.5-5-2-8-2v14c3 0 5.9.5 8 2 2.1-1.5 5-2 8-2V4c-3 0-5.9.5-8 2z" style="fill:none;stroke:#8A93A3;stroke-width:1.5;stroke-linejoin:round"></path><path d="M12 6v14" style="fill:none;stroke:#8A93A3;stroke-width:1.5"></path></svg>
+          <span style="flex:1;font-size:14.5px;color:#17273D">סוף זמן ק״ש (גר״א)</span><span style="font-size:15.5px;font-weight:700;color:#17273D">09:13</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:13px;padding:13px 18px;border-top:1px solid #F5F1E8;opacity:0.45">
+          <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" style="fill:none;stroke:#8A93A3;stroke-width:1.6"></circle><path d="M12 7.5V12l3 2" style="fill:none;stroke:#8A93A3;stroke-width:1.6;stroke-linecap:round"></path></svg>
+          <span style="flex:1;font-size:14.5px;color:#17273D">סוף זמן תפילה</span><span style="font-size:15.5px;font-weight:700;color:#17273D">10:24</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:13px;padding:13px 18px;border-top:1px solid #F5F1E8;opacity:0.45">
+          <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4" style="fill:none;stroke:#8A93A3;stroke-width:1.6"></circle><path d="M12 2.5v2.8M12 18.7v2.8M2.5 12h2.8M18.7 12h2.8" style="fill:none;stroke:#8A93A3;stroke-width:1.6;stroke-linecap:round"></path></svg>
+          <span style="flex:1;font-size:14.5px;color:#17273D">חצות היום</span><span style="font-size:15.5px;font-weight:700;color:#17273D">12:47</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:13px;padding:14px 18px;border-top:1px solid #F5F1E8;background:linear-gradient(170deg,#F0F5FC,#E4EDF8);border-right:3px solid #C2A15B;box-shadow:inset 0 1px 0 rgba(255,255,255,0.7)">
+          <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" style="fill:none;stroke:#0F2A4A;stroke-width:1.7"></circle><path d="M12 7.5V12l3 2" style="fill:none;stroke:#0F2A4A;stroke-width:1.7;stroke-linecap:round"></path></svg>
+          <div style="flex:1;display:flex;flex-direction:column;gap:0">
+            <span style="font-size:14.5px;font-weight:700;color:#0F2A4A">מנחה גדולה</span>
+            <div style="display:flex;align-items:center;gap:5px">
+              <div style="width:6px;height:6px;border-radius:50%;background:#C2A15B;animation:vpulse 2s ease-in-out infinite"></div>
+              <span style="font-size:11.5px;color:#A9873F;font-weight:600">הזמן הבא · בעוד 36 דק׳</span>
+            </div>
+          </div>
+          <span style="font-size:16px;font-weight:800;color:#0F2A4A">13:23</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:13px;padding:13px 18px;border-top:1px solid #F5F1E8">
+          <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" style="fill:none;stroke:#8A93A3;stroke-width:1.6"></circle><path d="M12 7.5V12l3 2" style="fill:none;stroke:#8A93A3;stroke-width:1.6;stroke-linecap:round"></path></svg>
+          <span style="flex:1;font-size:14.5px;color:#17273D">מנחה קטנה</span><span style="font-size:15.5px;font-weight:700;color:#17273D">16:56</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:13px;padding:13px 18px;border-top:1px solid #F5F1E8">
+          <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" style="fill:none;stroke:#8A93A3;stroke-width:1.6"></circle><path d="M12 7.5V12l3 2" style="fill:none;stroke:#8A93A3;stroke-width:1.6;stroke-linecap:round"></path></svg>
+          <span style="flex:1;font-size:14.5px;color:#17273D">פלג המנחה</span><span style="font-size:15.5px;font-weight:700;color:#17273D">18:25</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:13px;padding:13px 18px;border-top:1px solid #F5F1E8">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 16.5h16M8.2 16.5a3.8 3.8 0 0 1 7.6 0" style="fill:none;stroke:#8A93A3;stroke-width:1.6;stroke-linecap:round"></path><path d="M6 19.5h12" style="fill:none;stroke:#8A93A3;stroke-width:1.6;stroke-linecap:round"></path></svg>
+          <span style="flex:1;font-size:14.5px;color:#17273D">שקיעה</span><span style="font-size:15.5px;font-weight:700;color:#17273D">19:47</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:13px;padding:13px 18px;border-top:1px solid #F5F1E8">
+          <svg width="18" height="18" viewBox="0 0 24 24"><polygon points="12,4 13.8,9.4 19.5,9.4 14.9,12.8 16.6,18.2 12,14.9 7.4,18.2 9.1,12.8 4.5,9.4 10.2,9.4" style="fill:none;stroke:#8A93A3;stroke-width:1.4;stroke-linejoin:round"></polygon></svg>
+          <span style="flex:1;font-size:14.5px;color:#17273D">צאת הכוכבים</span><span style="font-size:15.5px;font-weight:700;color:#17273D">20:19</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="background:rgba(255,255,255,0.92);border-top:1px solid #ECE7DC;display:flex;padding:10px 10px 26px;box-shadow:0 -10px 30px rgba(15,42,74,0.06)">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+      <svg width="21" height="21" viewBox="0 0 24 24"><path d="M4.5 11l7.5-6.5L19.5 11v8a1 1 0 0 1-1 1h-4.6v-5.6h-3.8V20H5.5a1 1 0 0 1-1-1z" style="fill:none;stroke:#9AA3B2;stroke-width:1.8;stroke-linejoin:round"></path></svg>
+      <span style="font-size:10.5px;font-weight:500;color:#9AA3B2">בית</span>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+      <svg width="21" height="21" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" style="fill:none;stroke:#0F2A4A;stroke-width:1.8"></circle><path d="M12 7.5V12l3 2" style="fill:none;stroke:#0F2A4A;stroke-width:1.8;stroke-linecap:round"></path></svg>
+      <span style="font-size:10.5px;font-weight:700;color:#0F2A4A">זמנים</span>
+      <div style="width:4px;height:4px;border-radius:50%;background:#C2A15B"></div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+      <svg width="21" height="21" viewBox="0 0 24 24"><rect x="10" y="10.5" width="4" height="9.5" rx="1.4" style="fill:none;stroke:#9AA3B2;stroke-width:1.6"></rect><path d="M12 3.4c1.5 1.9 2.3 3 2.3 4.1a2.3 2.3 0 1 1-4.6 0c0-1.1.8-2.2 2.3-4.1z" style="fill:none;stroke:#9AA3B2;stroke-width:1.6;stroke-linejoin:round"></path></svg>
+      <span style="font-size:10.5px;font-weight:500;color:#9AA3B2">שבת וחג</span>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+      <svg width="21" height="21" viewBox="0 0 24 24"><path d="M12 6c-2.1-1.5-5-2-8-2v14c3 0 5.9.5 8 2 2.1-1.5 5-2 8-2V4c-3 0-5.9.5-8 2z" style="fill:none;stroke:#9AA3B2;stroke-width:1.6;stroke-linejoin:round"></path><path d="M12 6v14" style="fill:none;stroke:#9AA3B2;stroke-width:1.6"></path></svg>
+      <span style="font-size:10.5px;font-weight:500;color:#9AA3B2">תוכן</span>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+      <svg width="21" height="21" viewBox="0 0 24 24"><path d="M4 7.5h16M4 12h16M4 16.5h16" style="fill:none;stroke:#9AA3B2;stroke-width:1.8;stroke-linecap:round"></path><circle cx="9" cy="7.5" r="2" style="fill:#FAF8F4;stroke:#9AA3B2;stroke-width:1.8"></circle><circle cx="15" cy="12" r="2" style="fill:#FAF8F4;stroke:#9AA3B2;stroke-width:1.8"></circle><circle cx="7.5" cy="16.5" r="2" style="fill:#FAF8F4;stroke:#9AA3B2;stroke-width:1.8"></circle></svg>
+      <span style="font-size:10.5px;font-weight:500;color:#9AA3B2">הגדרות</span>
+    </div>
+  </div>
+</div>
+</x-import>
+</div>
+
+<!-- ═══════════════ 2o SHABBAT ═══════════════ -->
+<div class="dv-opt" id="2o">
+<div class="dv-olabel"><a class="dv-oid" href="#2o">2o</a>שבת וחגים</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div dir="rtl" style="height:100%;box-sizing:border-box;display:flex;flex-direction:column;background:linear-gradient(180deg,#FBF9F5 0%, #F4EFE5 100%);font-family:'Heebo',sans-serif;position:relative">
+  <div style="flex:1;overflow:auto;display:flex;flex-direction:column;padding:70px 0 20px">
+    <div style="padding:12px 24px 0">
+      <div style="font-family:'David Libre',serif;font-weight:700;font-size:28px;color:#17273D">שבת וחגים</div>
+      <div style="font-size:13px;font-weight:300;color:#8A93A3;margin-top:2px">השבת הקרובה ומועדי התקופה</div>
+    </div>
+    <div style="margin:16px 24px 0;background:radial-gradient(150% 130% at 85% 0%, #22497A 0%, #123156 48%, #0C2340 100%);border-radius:22px;padding:20px;position:relative;overflow:hidden;box-shadow:0 4px 10px rgba(15,42,74,0.15), 0 24px 52px rgba(15,42,74,0.35), inset 0 1px 0 rgba(255,255,255,0.12)">
+      <div style="position:absolute;top:-70px;left:-30px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle, rgba(210,178,108,0.22) 0%, rgba(210,178,108,0) 66%);animation:vglow 5.5s ease-in-out infinite"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;position:relative">
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <span style="font-size:12.5px;font-weight:500;color:#DDBE7B">שבת פרשת פינחס</span>
+          <span style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:23px;color:#FAF8F4;text-shadow:0 2px 12px rgba(0,0,0,0.2)">י״ט–כ׳ בתמוז</span>
+          <span style="font-size:12.5px;font-weight:300;color:rgba(250,248,244,0.6)">3–4 ביולי · ירושלים</span>
+        </div>
+        <div style="background:linear-gradient(135deg,rgba(224,193,118,0.28),rgba(194,161,91,0.14));border:1px solid rgba(221,190,123,0.35);border-radius:12px;padding:8px 13px;animation:vpulse 4s ease-in-out infinite;box-shadow:inset 0 1px 0 rgba(255,255,255,0.12)">
+          <span style="font-size:12.5px;font-weight:700;color:#DDBE7B">בעוד יומיים</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:18px;position:relative">
+        <div style="flex:1;background:linear-gradient(170deg,rgba(255,255,255,0.12),rgba(255,255,255,0.05));border:1px solid rgba(255,255,255,0.14);border-radius:15px;padding:11px 12px;display:flex;flex-direction:column;gap:3px;align-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,0.12)">
+          <svg width="17" height="17" viewBox="0 0 24 24"><rect x="10" y="10.5" width="4" height="9.5" rx="1.4" style="fill:none;stroke:#DDBE7B;stroke-width:1.5"></rect><path d="M12 3.4c1.5 1.9 2.3 3 2.3 4.1a2.3 2.3 0 1 1-4.6 0c0-1.1.8-2.2 2.3-4.1z" style="fill:none;stroke:#DDBE7B;stroke-width:1.5;stroke-linejoin:round"></path></svg>
+          <span style="font-size:11px;color:rgba(250,248,244,0.65)">הדלקת נרות</span>
+          <span style="font-size:16.5px;font-weight:700;color:#FAF8F4">19:07</span>
+        </div>
+        <div style="flex:1;background:linear-gradient(170deg,rgba(255,255,255,0.12),rgba(255,255,255,0.05));border:1px solid rgba(255,255,255,0.14);border-radius:15px;padding:11px 12px;display:flex;flex-direction:column;gap:3px;align-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,0.12)">
+          <svg width="17" height="17" viewBox="0 0 24 24"><path d="M4 16.5h16M8.2 16.5a3.8 3.8 0 0 1 7.6 0" style="fill:none;stroke:#DDBE7B;stroke-width:1.5;stroke-linecap:round"></path><path d="M6 19.5h12" style="fill:none;stroke:#DDBE7B;stroke-width:1.5;stroke-linecap:round"></path></svg>
+          <span style="font-size:11px;color:rgba(250,248,244,0.65)">כניסת שבת</span>
+          <span style="font-size:16.5px;font-weight:700;color:#FAF8F4">19:12</span>
+        </div>
+        <div style="flex:1;background:linear-gradient(170deg,rgba(255,255,255,0.12),rgba(255,255,255,0.05));border:1px solid rgba(255,255,255,0.14);border-radius:15px;padding:11px 12px;display:flex;flex-direction:column;gap:3px;align-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,0.12)">
+          <svg width="17" height="17" viewBox="0 0 24 24"><polygon points="12,4 13.8,9.4 19.5,9.4 14.9,12.8 16.6,18.2 12,14.9 7.4,18.2 9.1,12.8 4.5,9.4 10.2,9.4" style="fill:none;stroke:#DDBE7B;stroke-width:1.3;stroke-linejoin:round"></polygon></svg>
+          <span style="font-size:11px;color:rgba(250,248,244,0.65)">יציאת שבת</span>
+          <span style="font-size:16.5px;font-weight:700;color:#FAF8F4">20:25</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;position:relative">
+        <span style="font-size:12px;color:rgba(250,248,244,0.55)">רבנו תם: 20:57 · הבדלה על הכוס</span>
+        <span style="font-size:12px;font-weight:600;color:#DDBE7B">תזכורת ↗</span>
+      </div>
+    </div>
+    <div style="padding:22px 24px 0;display:flex;flex-direction:column;gap:10px;animation:vrise .6s ease-out .15s both">
+      <span style="font-size:15.5px;font-weight:700;color:#17273D">מועדים קרובים</span>
+      <div style="background:linear-gradient(180deg,#FFFFFF,#FDFAF4);border:1px solid #ECE7DC;border-radius:18px;overflow:hidden;box-shadow:0 2px 6px rgba(15,42,74,0.04), 0 16px 36px rgba(15,42,74,0.08)">
+        <div style="display:flex;align-items:center;gap:13px;padding:14px 16px">
+          <div style="width:42px;height:42px;border-radius:13px;background:linear-gradient(170deg,#F0F5FC,#E4EDF8);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.8)">
+            <span style="font-size:9.5px;font-weight:600;color:#8A93A3">יולי</span><span style="font-size:16px;font-weight:800;color:#0F2A4A;line-height:1">15</span>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:1px">
+            <span style="font-size:14.5px;font-weight:600;color:#17273D">ראש חודש אב</span>
+            <span style="font-size:12px;color:#8A93A3">יום רביעי · תחילת תשעת הימים</span>
+          </div>
+          <svg width="15" height="15" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" style="fill:none;stroke:#B7BCC7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path></svg>
+        </div>
+        <div style="display:flex;align-items:center;gap:13px;padding:14px 16px;border-top:1px solid #F5F1E8">
+          <div style="width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,rgba(224,193,118,0.3),rgba(194,161,91,0.14));display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.6)">
+            <span style="font-size:9.5px;font-weight:600;color:#A9873F">יולי</span><span style="font-size:16px;font-weight:800;color:#A9873F;line-height:1">23</span>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:1px">
+            <span style="font-size:14.5px;font-weight:600;color:#17273D">תשעה באב</span>
+            <span style="font-size:12px;color:#8A93A3">יום חמישי · תענית ציבור</span>
+          </div>
+          <svg width="15" height="15" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" style="fill:none;stroke:#B7BCC7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path></svg>
+        </div>
+        <div style="display:flex;align-items:center;gap:13px;padding:14px 16px;border-top:1px solid #F5F1E8">
+          <div style="width:42px;height:42px;border-radius:13px;background:linear-gradient(170deg,#F0F5FC,#E4EDF8);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.8)">
+            <span style="font-size:9.5px;font-weight:600;color:#8A93A3">יולי</span><span style="font-size:16px;font-weight:800;color:#0F2A4A;line-height:1">29</span>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:1px">
+            <span style="font-size:14.5px;font-weight:600;color:#17273D">ט״ו באב</span>
+            <span style="font-size:12px;color:#8A93A3">יום רביעי · חג האהבה היהודי</span>
+          </div>
+          <svg width="15" height="15" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" style="fill:none;stroke:#B7BCC7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path></svg>
+        </div>
+      </div>
+    </div>
+    <div style="padding:18px 24px 0;animation:vrise .6s ease-out .25s both">
+      <div style="background:linear-gradient(150deg,#FCF7EA 0%, #F5EBD3 100%);border:1px solid rgba(194,161,91,0.35);border-top:2.5px solid #DDBE7B;border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 6px rgba(169,135,63,0.08), 0 16px 34px rgba(169,135,63,0.14), inset 0 1px 0 rgba(255,255,255,0.7)">
+        <span style="background:linear-gradient(135deg,rgba(224,193,118,0.35),rgba(194,161,91,0.18));color:#A9873F;font-size:11px;font-weight:700;border-radius:99px;padding:3px 10px;align-self:flex-start">מנהגי התקופה</span>
+        <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:17.5px;color:#17273D;line-height:1.35">בין המצרים — מה נוהגים ומדוע</div>
+        <div style="font-size:13px;font-weight:300;color:#6B7686;line-height:1.55">שלושת השבועות שבין י״ז בתמוז לתשעה באב — ימי זיכרון וגעגוע לבניין ירושלים.</div>
+      </div>
+    </div>
+  </div>
+  <div style="background:rgba(255,255,255,0.92);border-top:1px solid #ECE7DC;display:flex;padding:10px 10px 26px;box-shadow:0 -10px 30px rgba(15,42,74,0.06)">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+      <svg width="21" height="21" viewBox="0 0 24 24"><path d="M4.5 11l7.5-6.5L19.5 11v8a1 1 0 0 1-1 1h-4.6v-5.6h-3.8V20H5.5a1 1 0 0 1-1-1z" style="fill:none;stroke:#9AA3B2;stroke-width:1.8;stroke-linejoin:round"></path></svg>
+      <span style="font-size:10.5px;font-weight:500;color:#9AA3B2">בית</span>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+      <svg width="21" height="21" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" style="fill:none;stroke:#9AA3B2;stroke-width:1.8"></circle><path d="M12 7.5V12l3 2" style="fill:none;stroke:#9AA3B2;stroke-width:1.8;stroke-linecap:round"></path></svg>
+      <span style="font-size:10.5px;font-weight:500;color:#9AA3B2">זמנים</span>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+      <svg width="21" height="21" viewBox="0 0 24 24"><rect x="10" y="10.5" width="4" height="9.5" rx="1.4" style="fill:none;stroke:#0F2A4A;stroke-width:1.7"></rect><path d="M12 3.4c1.5 1.9 2.3 3 2.3 4.1a2.3 2.3 0 1 1-4.6 0c0-1.1.8-2.2 2.3-4.1z" style="fill:none;stroke:#0F2A4A;stroke-width:1.7;stroke-linejoin:round"></path></svg>
+      <span style="font-size:10.5px;font-weight:700;color:#0F2A4A">שבת וחג</span>
+      <div style="width:4px;height:4px;border-radius:50%;background:#C2A15B"></div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+      <svg width="21" height="21" viewBox="0 0 24 24"><path d="M12 6c-2.1-1.5-5-2-8-2v14c3 0 5.9.5 8 2 2.1-1.5 5-2 8-2V4c-3 0-5.9.5-8 2z" style="fill:none;stroke:#9AA3B2;stroke-width:1.6;stroke-linejoin:round"></path><path d="M12 6v14" style="fill:none;stroke:#9AA3B2;stroke-width:1.6"></path></svg>
+      <span style="font-size:10.5px;font-weight:500;color:#9AA3B2">תוכן</span>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+      <svg width="21" height="21" viewBox="0 0 24 24"><path d="M4 7.5h16M4 12h16M4 16.5h16" style="fill:none;stroke:#9AA3B2;stroke-width:1.8;stroke-linecap:round"></path><circle cx="9" cy="7.5" r="2" style="fill:#FAF8F4;stroke:#9AA3B2;stroke-width:1.8"></circle><circle cx="15" cy="12" r="2" style="fill:#FAF8F4;stroke:#9AA3B2;stroke-width:1.8"></circle><circle cx="7.5" cy="16.5" r="2" style="fill:#FAF8F4;stroke:#9AA3B2;stroke-width:1.8"></circle></svg>
+      <span style="font-size:10.5px;font-weight:500;color:#9AA3B2">הגדרות</span>
+    </div>
+  </div>
+</div>
+</x-import>
+</div>
+</div>
+
+<div class="dv-group"><span class="dv-gtitle">תוכן וניהול</span><div class="dv-gline"></div></div>
+<div class="dv-opts">
+
+<!-- ═══════════════ 2p DAILY CONTENT ═══════════════ -->
+<div class="dv-opt" id="2p">
+<div class="dv-olabel"><a class="dv-oid" href="#2p">2p</a>תוכן יומי ומנהגים</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div dir="rtl" style="height:100%;box-sizing:border-box;display:flex;flex-direction:column;background:linear-gradient(180deg,#FBF9F5 0%, #F4EFE5 100%);font-family:'Heebo',sans-serif;position:relative">
+  <div style="flex:1;overflow:auto;display:flex;flex-direction:column;padding:70px 0 20px">
+    <div style="padding:12px 24px 0">
+      <div style="font-family:'David Libre',serif;font-weight:700;font-size:28px;color:#17273D">התוכן היומי</div>
+      <div style="font-size:13px;font-weight:300;color:#8A93A3;margin-top:2px">י״ז בתמוז תשפ״ו · רגע של לימוד</div>
+    </div>
+    <div style="margin:16px 24px 0;background:linear-gradient(155deg,#FCF7EA 0%, #F3E8CC 100%);border:1px solid rgba(194,161,91,0.35);border-top:2.5px solid #DDBE7B;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;box-shadow:0 3px 8px rgba(169,135,63,0.1), 0 22px 48px rgba(169,135,63,0.18), inset 0 1px 0 rgba(255,255,255,0.7)">
+      <div style="position:absolute;top:-46px;left:-46px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle, rgba(210,178,108,0.22) 0%, rgba(210,178,108,0) 70%);animation:vglow 5s ease-in-out infinite"></div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="background:linear-gradient(135deg,rgba(224,193,118,0.35),rgba(194,161,91,0.18));color:#A9873F;font-size:11.5px;font-weight:700;border-radius:99px;padding:4px 11px">הלכה יומית</span>
+        <span style="font-size:11.5px;color:#B0A585">2 דק׳ קריאה</span>
+      </div>
+      <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:23px;line-height:1.35;color:#17273D">ברכות השחר —<br>להתחיל את היום בתודה</div>
+      <div style="font-size:14px;font-weight:300;line-height:1.7;color:#5A6474">רגע אחרי שפוקחים עיניים, עוד לפני הטלפון — מילים קצרות של הודיה. ברכות השחר הן דרך פשוטה להתחיל את היום מתוך שקט והכרת הטוב, ולא מתוך מרוץ.</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:2px">
+        <div style="display:flex;align-items:center;gap:6px">
+          <span style="font-size:13.5px;font-weight:600;color:#A9873F">להמשך קריאה</span>
+          <svg width="13" height="13" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" style="fill:none;stroke:#A9873F;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path></svg>
+        </div>
+        <div style="display:flex;gap:8px">
+          <div style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.75);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(169,135,63,0.15), inset 0 1px 0 rgba(255,255,255,0.9)"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z" style="fill:none;stroke:#A9873F;stroke-width:1.7;stroke-linejoin:round"></path></svg></div>
+          <div style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.75);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(169,135,63,0.15), inset 0 1px 0 rgba(255,255,255,0.9)"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M14 9V5l7 7-7 7v-4c-5 0-8.5 1.5-11 5 1-6 4-10 11-11z" style="fill:none;stroke:#A9873F;stroke-width:1.6;stroke-linejoin:round"></path></svg></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;padding:16px 24px 0;animation:vrise .6s ease-out .15s both">
+      <div style="flex:1;background:radial-gradient(140% 120% at 80% 0%, #1B4270 0%, #0F2A4A 60%, #0C2340 100%);border-radius:18px;padding:15px 16px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden;box-shadow:0 3px 8px rgba(15,42,74,0.15), 0 18px 38px rgba(15,42,74,0.32), inset 0 1px 0 rgba(255,255,255,0.14)">
+        <div style="position:absolute;top:-30px;left:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle, rgba(210,178,108,0.24) 0%, rgba(210,178,108,0) 70%);animation:vglow 4.5s ease-in-out infinite"></div>
+        <svg width="19" height="19" viewBox="0 0 24 24"><path d="M12 6c-2.1-1.5-5-2-8-2v14c3 0 5.9.5 8 2 2.1-1.5 5-2 8-2V4c-3 0-5.9.5-8 2z" style="fill:none;stroke:#DDBE7B;stroke-width:1.6;stroke-linejoin:round"></path><path d="M12 6v14" style="fill:none;stroke:#DDBE7B;stroke-width:1.6"></path></svg>
+        <span style="font-size:14.5px;font-weight:700;color:#FAF8F4">תהילים היומי</span>
+        <span style="font-size:12px;color:rgba(250,248,244,0.6)">פרקים פ״ג–פ״ז · יום 17</span>
+        <div style="height:4px;border-radius:99px;background:rgba(255,255,255,0.14);margin-top:4px;overflow:hidden"><div style="width:56%;height:100%;border-radius:99px;background:linear-gradient(90deg,#DDBE7B,#B8934A)"></div></div>
+      </div>
+      <div style="flex:1;background:linear-gradient(180deg,#FFFFFF,#FDFAF4);border:1px solid #ECE7DC;border-radius:18px;padding:15px 16px;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 6px rgba(15,42,74,0.04), 0 14px 30px rgba(15,42,74,0.08)">
+        <svg width="19" height="19" viewBox="0 0 24 24"><polygon points="12,2.6 20.2,16.8 3.8,16.8" style="fill:none;stroke:#C2A15B;stroke-width:1.4;stroke-linejoin:round"></polygon><polygon points="12,21.4 3.8,7.2 20.2,7.2" style="fill:none;stroke:#C2A15B;stroke-width:1.4;stroke-linejoin:round"></polygon></svg>
+        <span style="font-size:14.5px;font-weight:700;color:#17273D">קריאת שמע</span>
+        <span style="font-size:12px;color:#8A93A3">שחרית · שעל המיטה</span>
+        <span style="font-size:12px;font-weight:600;color:#A9873F;margin-top:4px">לקריאה ←</span>
+      </div>
+    </div>
+    <div style="padding:22px 24px 0;display:flex;flex-direction:column;gap:10px;animation:vrise .6s ease-out .25s both">
+      <span style="font-size:15.5px;font-weight:700;color:#17273D">עוד השבוע</span>
+      <div style="background:linear-gradient(180deg,#FFFFFF,#FDFAF4);border:1px solid #ECE7DC;border-radius:18px;overflow:hidden;box-shadow:0 2px 6px rgba(15,42,74,0.04), 0 16px 36px rgba(15,42,74,0.08)">
+        <div style="display:flex;align-items:center;gap:13px;padding:14px 16px">
+          <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(170deg,#F0F5FC,#E4EDF8);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.8)">
+            <svg width="18" height="18" viewBox="0 0 24 24"><rect x="10" y="10.5" width="4" height="9.5" rx="1.4" style="fill:none;stroke:#0F2A4A;stroke-width:1.5"></rect><path d="M12 3.4c1.5 1.9 2.3 3 2.3 4.1a2.3 2.3 0 1 1-4.6 0c0-1.1.8-2.2 2.3-4.1z" style="fill:none;stroke:#0F2A4A;stroke-width:1.5;stroke-linejoin:round"></path></svg>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:1px">
+            <span style="font-size:14px;font-weight:600;color:#17273D">מנהגי ערב שבת — הכנה בנחת</span>
+            <span style="font-size:12px;color:#8A93A3">מנהג · 3 דק׳</span>
+          </div>
+          <svg width="15" height="15" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" style="fill:none;stroke:#B7BCC7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path></svg>
+        </div>
+        <div style="display:flex;align-items:center;gap:13px;padding:14px 16px;border-top:1px solid #F5F1E8">
+          <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,rgba(224,193,118,0.3),rgba(194,161,91,0.14));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.6)">
+            <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4" style="fill:none;stroke:#A9873F;stroke-width:1.6"></circle><path d="M12 2.5v2.8M12 18.7v2.8M2.5 12h2.8M18.7 12h2.8M4.9 4.9l2 2M17.1 17.1l2 2M19.1 4.9l-2 2M6.9 17.1l-2 2" style="fill:none;stroke:#A9873F;stroke-width:1.6;stroke-linecap:round"></path></svg>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:1px">
+            <span style="font-size:14px;font-weight:600;color:#17273D">למה מברכים על האור במוצאי שבת?</span>
+            <span style="font-size:12px;color:#8A93A3">הסבר · 2 דק׳</span>
+          </div>
+          <svg width="15" height="15" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" style="fill:none;stroke:#B7BCC7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="background:rgba(255,255,255,0.92);border-top:1px solid #ECE7DC;display:flex;padding:10px 10px 26px;box-shadow:0 -10px 30px rgba(15,42,74,0.06)">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+      <svg width="21" height="21" viewBox="0 0 24 24"><path d="M4.5 11l7.5-6.5L19.5 11v8a1 1 0 0 1-1 1h-4.6v-5.6h-3.8V20H5.5a1 1 0 0 1-1-1z" style="fill:none;stroke:#9AA3B2;stroke-width:1.8;stroke-linejoin:round"></path></svg>
+      <span style="font-size:10.5px;font-weight:500;color:#9AA3B2">בית</span>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+      <svg width="21" height="21" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" style="fill:none;stroke:#9AA3B2;stroke-width:1.8"></circle><path d="M12 7.5V12l3 2" style="fill:none;stroke:#9AA3B2;stroke-width:1.8;stroke-linecap:round"></path></svg>
+      <span style="font-size:10.5px;font-weight:500;color:#9AA3B2">זמנים</span>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+      <svg width="21" height="21" viewBox="0 0 24 24"><rect x="10" y="10.5" width="4" height="9.5" rx="1.4" style="fill:none;stroke:#9AA3B2;stroke-width:1.6"></rect><path d="M12 3.4c1.5 1.9 2.3 3 2.3 4.1a2.3 2.3 0 1 1-4.6 0c0-1.1.8-2.2 2.3-4.1z" style="fill:none;stroke:#9AA3B2;stroke-width:1.6;stroke-linejoin:round"></path></svg>
+      <span style="font-size:10.5px;font-weight:500;color:#9AA3B2">שבת וחג</span>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+      <svg width="21" height="21" viewBox="0 0 24 24"><path d="M12 6c-2.1-1.5-5-2-8-2v14c3 0 5.9.5 8 2 2.1-1.5 5-2 8-2V4c-3 0-5.9.5-8 2z" style="fill:none;stroke:#0F2A4A;stroke-width:1.7;stroke-linejoin:round"></path><path d="M12 6v14" style="fill:none;stroke:#0F2A4A;stroke-width:1.7"></path></svg>
+      <span style="font-size:10.5px;font-weight:700;color:#0F2A4A">תוכן</span>
+      <div style="width:4px;height:4px;border-radius:50%;background:#C2A15B"></div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+      <svg width="21" height="21" viewBox="0 0 24 24"><path d="M4 7.5h16M4 12h16M4 16.5h16" style="fill:none;stroke:#9AA3B2;stroke-width:1.8;stroke-linecap:round"></path><circle cx="9" cy="7.5" r="2" style="fill:#FAF8F4;stroke:#9AA3B2;stroke-width:1.8"></circle><circle cx="15" cy="12" r="2" style="fill:#FAF8F4;stroke:#9AA3B2;stroke-width:1.8"></circle><circle cx="7.5" cy="16.5" r="2" style="fill:#FAF8F4;stroke:#9AA3B2;stroke-width:1.8"></circle></svg>
+      <span style="font-size:10.5px;font-weight:500;color:#9AA3B2">הגדרות</span>
+    </div>
+  </div>
+</div>
+</x-import>
+</div>
+
+<!-- ═══════════════ 2q REMINDERS ═══════════════ -->
+<div class="dv-opt" id="2q">
+<div class="dv-olabel"><a class="dv-oid" href="#2q">2q</a>תזכורות</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div dir="rtl" style="height:100%;box-sizing:border-box;display:flex;flex-direction:column;background:linear-gradient(180deg,#FBF9F5 0%, #F4EFE5 100%);font-family:'Heebo',sans-serif;padding:70px 0 0">
+  <div style="display:flex;align-items:center;gap:14px;padding:10px 24px 0">
+    <svg width="18" height="18" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" style="fill:none;stroke:#17273D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path></svg>
+    <div style="font-family:'David Libre',serif;font-weight:700;font-size:24px;color:#17273D">תזכורות</div>
+  </div>
+  <div style="flex:1;overflow:auto;padding:16px 24px 30px;display:flex;flex-direction:column;gap:16px">
+    <div style="background:radial-gradient(140% 130% at 80% 0%, #1B4270 0%, #0F2A4A 55%, #0C2340 100%);border-radius:18px;padding:16px 18px;display:flex;align-items:center;gap:13px;position:relative;overflow:hidden;box-shadow:0 3px 8px rgba(15,42,74,0.15), 0 20px 42px rgba(15,42,74,0.32), inset 0 1px 0 rgba(255,255,255,0.14)">
+      <div style="position:absolute;top:-50px;left:-30px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle, rgba(210,178,108,0.22) 0%, rgba(210,178,108,0) 70%);animation:vglow 5s ease-in-out infinite"></div>
+      <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,rgba(224,193,118,0.3),rgba(194,161,91,0.14));display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,0.15)">
+        <div style="animation:vbell 4s ease-in-out infinite;transform-origin:50% 12%">
+          <svg width="19" height="19" viewBox="0 0 24 24"><path d="M6.5 16v-5.5a5.5 5.5 0 0 1 11 0V16l1.6 2.6H4.9L6.5 16z" style="fill:none;stroke:#DDBE7B;stroke-width:1.6;stroke-linejoin:round"></path><path d="M10.2 21a2 2 0 0 0 3.6 0" style="fill:none;stroke:#DDBE7B;stroke-width:1.6;stroke-linecap:round"></path></svg>
+        </div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:1px;position:relative">
+        <span style="font-size:15px;font-weight:700;color:#FAF8F4">התראות מופעלות</span>
+        <span style="font-size:12px;color:rgba(250,248,244,0.6)">5 תזכורות פעילות · לפי מיקום: ירושלים</span>
+      </div>
+      <div style="width:46px;height:27px;border-radius:99px;background:linear-gradient(135deg,#E0C176,#B8934A);display:flex;align-items:center;justify-content:flex-start;padding:2.5px;box-sizing:border-box;flex-shrink:0;box-shadow:inset 0 1px 2px rgba(0,0,0,0.15)"><div style="width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,0.25)"></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:9px;animation:vrise .6s ease-out .1s both">
+      <span style="font-size:13px;font-weight:700;color:#8A93A3;letter-spacing:.02em">תפילה</span>
+      <div style="background:linear-gradient(180deg,#FFFFFF,#FDFAF4);border:1px solid #ECE7DC;border-radius:18px;overflow:hidden;box-shadow:0 2px 6px rgba(15,42,74,0.04), 0 14px 32px rgba(15,42,74,0.08)">
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 16px">
+          <div style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-size:14.5px;font-weight:600;color:#17273D">שחרית</span><span style="font-size:12px;color:#8A93A3">30 דק׳ לפני סוף זמן ק״ש</span></div>
+          <div style="width:46px;height:27px;border-radius:99px;background:linear-gradient(160deg,#1B4270,#0F2A4A);display:flex;align-items:center;justify-content:flex-start;padding:2.5px;box-sizing:border-box;box-shadow:inset 0 1px 2px rgba(0,0,0,0.2)"><div style="width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,0.2)"></div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid #F5F1E8">
+          <div style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-size:14.5px;font-weight:600;color:#17273D">מנחה</span><span style="font-size:12px;color:#8A93A3">40 דק׳ לפני שקיעה</span></div>
+          <div style="width:46px;height:27px;border-radius:99px;background:linear-gradient(160deg,#1B4270,#0F2A4A);display:flex;align-items:center;justify-content:flex-start;padding:2.5px;box-sizing:border-box;box-shadow:inset 0 1px 2px rgba(0,0,0,0.2)"><div style="width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,0.2)"></div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid #F5F1E8">
+          <div style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-size:14.5px;font-weight:600;color:#17273D">ערבית</span><span style="font-size:12px;color:#8A93A3">בצאת הכוכבים</span></div>
+          <div style="width:46px;height:27px;border-radius:99px;background:#E4DFD3;display:flex;align-items:center;justify-content:flex-end;padding:2.5px;box-sizing:border-box;box-shadow:inset 0 1px 2px rgba(15,42,74,0.08)"><div style="width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,0.15)"></div></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:9px;animation:vrise .6s ease-out .2s both">
+      <span style="font-size:13px;font-weight:700;color:#8A93A3;letter-spacing:.02em">שבת וחג</span>
+      <div style="background:linear-gradient(180deg,#FFFFFF,#FDFAF4);border:1px solid #ECE7DC;border-radius:18px;overflow:hidden;box-shadow:0 2px 6px rgba(15,42,74,0.04), 0 14px 32px rgba(15,42,74,0.08)">
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 16px">
+          <div style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-size:14.5px;font-weight:600;color:#17273D">הדלקת נרות</span><span style="font-size:12px;color:#8A93A3">30 דק׳ לפני · יום שישי</span></div>
+          <div style="width:46px;height:27px;border-radius:99px;background:linear-gradient(160deg,#1B4270,#0F2A4A);display:flex;align-items:center;justify-content:flex-start;padding:2.5px;box-sizing:border-box;box-shadow:inset 0 1px 2px rgba(0,0,0,0.2)"><div style="width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,0.2)"></div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid #F5F1E8">
+          <div style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-size:14.5px;font-weight:600;color:#17273D">יציאת שבת והבדלה</span><span style="font-size:12px;color:#8A93A3">בצאת השבת</span></div>
+          <div style="width:46px;height:27px;border-radius:99px;background:linear-gradient(160deg,#1B4270,#0F2A4A);display:flex;align-items:center;justify-content:flex-start;padding:2.5px;box-sizing:border-box;box-shadow:inset 0 1px 2px rgba(0,0,0,0.2)"><div style="width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,0.2)"></div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid #F5F1E8">
+          <div style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-size:14.5px;font-weight:600;color:#17273D">ערבי חגים</span><span style="font-size:12px;color:#8A93A3">יום לפני + ביום החג</span></div>
+          <div style="width:46px;height:27px;border-radius:99px;background:#E4DFD3;display:flex;align-items:center;justify-content:flex-end;padding:2.5px;box-sizing:border-box;box-shadow:inset 0 1px 2px rgba(15,42,74,0.08)"><div style="width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,0.15)"></div></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:9px;animation:vrise .6s ease-out .3s both">
+      <span style="font-size:13px;font-weight:700;color:#8A93A3;letter-spacing:.02em">הרגלים יומיים</span>
+      <div style="background:linear-gradient(180deg,#FFFFFF,#FDFAF4);border:1px solid #ECE7DC;border-radius:18px;overflow:hidden;box-shadow:0 2px 6px rgba(15,42,74,0.04), 0 14px 32px rgba(15,42,74,0.08)">
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 16px">
+          <div style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-size:14.5px;font-weight:600;color:#17273D">תהילים יומי</span><span style="font-size:12px;color:#8A93A3">כל בוקר · 07:00</span></div>
+          <div style="width:46px;height:27px;border-radius:99px;background:linear-gradient(160deg,#1B4270,#0F2A4A);display:flex;align-items:center;justify-content:flex-start;padding:2.5px;box-sizing:border-box;box-shadow:inset 0 1px 2px rgba(0,0,0,0.2)"><div style="width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,0.2)"></div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid #F5F1E8">
+          <div style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-size:14.5px;font-weight:600;color:#17273D">קריאת שמע שעל המיטה</span><span style="font-size:12px;color:#8A93A3">כל ערב · 22:30</span></div>
+          <div style="width:46px;height:27px;border-radius:99px;background:linear-gradient(160deg,#1B4270,#0F2A4A);display:flex;align-items:center;justify-content:flex-start;padding:2.5px;box-sizing:border-box;box-shadow:inset 0 1px 2px rgba(0,0,0,0.2)"><div style="width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,0.2)"></div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid #F5F1E8">
+          <div style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-size:14.5px;font-weight:600;color:#17273D">ספירת העומר</span><span style="font-size:12px;color:#8A93A3">בעונה · אחרי צאת הכוכבים</span></div>
+          <div style="width:46px;height:27px;border-radius:99px;background:#E4DFD3;display:flex;align-items:center;justify-content:flex-end;padding:2.5px;box-sizing:border-box;box-shadow:inset 0 1px 2px rgba(15,42,74,0.08)"><div style="width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,0.15)"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-import>
+</div>
+
+<!-- ═══════════════ 2r SETTINGS ═══════════════ -->
+<div class="dv-opt" id="2r">
+<div class="dv-olabel"><a class="dv-oid" href="#2r">2r</a>הגדרות</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div dir="rtl" style="height:100%;box-sizing:border-box;display:flex;flex-direction:column;background:linear-gradient(180deg,#FBF9F5 0%, #F4EFE5 100%);font-family:'Heebo',sans-serif;position:relative">
+  <div style="flex:1;overflow:auto;display:flex;flex-direction:column;padding:70px 0 20px">
+    <div style="padding:12px 24px 0">
+      <div style="font-family:'David Libre',serif;font-weight:700;font-size:28px;color:#17273D">הגדרות</div>
+    </div>
+    <div style="margin:16px 24px 0;background:linear-gradient(180deg,#FFFFFF,#FDFAF4);border:1px solid #ECE7DC;border-radius:20px;padding:16px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 6px rgba(15,42,74,0.05), 0 16px 36px rgba(15,42,74,0.09)">
+      <div style="width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 36% 28%, #22497A, #123156 55%, #0C2340);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 8px 20px rgba(15,42,74,0.3), inset 0 1px 0 rgba(255,255,255,0.18)">
+        <span style="font-family:'David Libre',serif;font-weight:700;font-size:18px;color:#DDBE7B">ד</span>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:2px">
+        <span style="font-size:16px;font-weight:700;color:#17273D">דוד כהן</span>
+        <div style="display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,rgba(224,193,118,0.3),rgba(194,161,91,0.14));border-radius:99px;padding:2.5px 10px;align-self:flex-start;box-shadow:inset 0 1px 0 rgba(255,255,255,0.6)">
+          <svg width="10" height="10" viewBox="0 0 24 24"><polygon points="12,2.6 20.2,16.8 3.8,16.8" style="fill:none;stroke:#A9873F;stroke-width:1.8;stroke-linejoin:round"></polygon><polygon points="12,21.4 3.8,7.2 20.2,7.2" style="fill:none;stroke:#A9873F;stroke-width:1.8;stroke-linejoin:round"></polygon></svg>
+          <span style="font-size:11px;font-weight:700;color:#A9873F">מנוי פרימיום · שנתי</span>
+        </div>
+      </div>
+      <svg width="15" height="15" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" style="fill:none;stroke:#B7BCC7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path></svg>
+    </div>
+    <div style="padding:18px 24px 0;display:flex;flex-direction:column;gap:9px;animation:vrise .6s ease-out .1s both">
+      <span style="font-size:13px;font-weight:700;color:#8A93A3">תפילה וזמנים</span>
+      <div style="background:linear-gradient(180deg,#FFFFFF,#FDFAF4);border:1px solid #ECE7DC;border-radius:18px;overflow:hidden;box-shadow:0 2px 6px rgba(15,42,74,0.04), 0 14px 32px rgba(15,42,74,0.08)">
+        <div style="display:flex;align-items:center;gap:12px;padding:13px 16px">
+          <div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(170deg,#F0F5FC,#E4EDF8);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.8)"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 6c-2.1-1.5-5-2-8-2v14c3 0 5.9.5 8 2 2.1-1.5 5-2 8-2V4c-3 0-5.9.5-8 2z" style="fill:none;stroke:#0F2A4A;stroke-width:1.5;stroke-linejoin:round"></path><path d="M12 6v14" style="fill:none;stroke:#0F2A4A;stroke-width:1.5"></path></svg></div>
+          <span style="flex:1;font-size:14.5px;font-weight:500;color:#17273D">נוסח תפילה</span>
+          <span style="font-size:13px;color:#8A93A3">ספרד</span>
+          <svg width="14" height="14" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" style="fill:none;stroke:#B7BCC7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path></svg>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:13px 16px;border-top:1px solid #F5F1E8">
+          <div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(170deg,#F0F5FC,#E4EDF8);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.8)"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z" style="fill:none;stroke:#0F2A4A;stroke-width:1.5"></path><circle cx="12" cy="10" r="2.4" style="fill:none;stroke:#0F2A4A;stroke-width:1.5"></circle></svg></div>
+          <span style="flex:1;font-size:14.5px;font-weight:500;color:#17273D">מיקום</span>
+          <span style="font-size:13px;color:#8A93A3">ירושלים · אוטומטי</span>
+          <svg width="14" height="14" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" style="fill:none;stroke:#B7BCC7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path></svg>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:13px 16px;border-top:1px solid #F5F1E8">
+          <div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(170deg,#F0F5FC,#E4EDF8);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.8)"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M6.5 16v-5.5a5.5 5.5 0 0 1 11 0V16l1.6 2.6H4.9L6.5 16z" style="fill:none;stroke:#0F2A4A;stroke-width:1.5;stroke-linejoin:round"></path><path d="M10.2 21a2 2 0 0 0 3.6 0" style="fill:none;stroke:#0F2A4A;stroke-width:1.5;stroke-linecap:round"></path></svg></div>
+          <span style="flex:1;font-size:14.5px;font-weight:500;color:#17273D">התראות ותזכורות</span>
+          <span style="font-size:13px;color:#8A93A3">5 פעילות</span>
+          <svg width="14" height="14" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" style="fill:none;stroke:#B7BCC7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path></svg>
+        </div>
+      </div>
+    </div>
+    <div style="padding:18px 24px 0;display:flex;flex-direction:column;gap:9px;animation:vrise .6s ease-out .2s both">
+      <span style="font-size:13px;font-weight:700;color:#8A93A3">כללי</span>
+      <div style="background:linear-gradient(180deg,#FFFFFF,#FDFAF4);border:1px solid #ECE7DC;border-radius:18px;overflow:hidden;box-shadow:0 2px 6px rgba(15,42,74,0.04), 0 14px 32px rgba(15,42,74,0.08)">
+        <div style="display:flex;align-items:center;gap:12px;padding:13px 16px">
+          <div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(170deg,#F0F5FC,#E4EDF8);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.8)"><svg width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" style="fill:none;stroke:#0F2A4A;stroke-width:1.5"></circle><path d="M3.5 12h17M12 3.5c2.5 2.3 3.8 5.2 3.8 8.5s-1.3 6.2-3.8 8.5c-2.5-2.3-3.8-5.2-3.8-8.5s1.3-6.2 3.8-8.5z" style="fill:none;stroke:#0F2A4A;stroke-width:1.5"></path></svg></div>
+          <span style="flex:1;font-size:14.5px;font-weight:500;color:#17273D">שפה</span>
+          <span style="font-size:13px;color:#8A93A3">עברית</span>
+          <svg width="14" height="14" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" style="fill:none;stroke:#B7BCC7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path></svg>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:13px 16px;border-top:1px solid #F5F1E8">
+          <div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(170deg,#F0F5FC,#E4EDF8);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.8)"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M19.5 14A8 8 0 1 1 10 4.5 6.5 6.5 0 0 0 19.5 14z" style="fill:none;stroke:#0F2A4A;stroke-width:1.5;stroke-linejoin:round"></path></svg></div>
+          <span style="flex:1;font-size:14.5px;font-weight:500;color:#17273D">מצב תצוגה</span>
+          <div style="display:flex;gap:4px;background:#EDE8DC;border-radius:10px;padding:3px;box-shadow:inset 0 2px 4px rgba(15,42,74,0.05)">
+            <div style="border-radius:8px;background:linear-gradient(180deg,#FFFFFF,#FDFAF4);padding:4px 12px;box-shadow:0 1px 4px rgba(15,42,74,0.1)"><span style="font-size:12px;font-weight:700;color:#0F2A4A">בהיר</span></div>
+            <div style="border-radius:8px;padding:4px 12px"><span style="font-size:12px;font-weight:500;color:#8A93A3">כהה</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="padding:18px 24px 0;display:flex;flex-direction:column;gap:9px;animation:vrise .6s ease-out .3s both">
+      <span style="font-size:13px;font-weight:700;color:#8A93A3">מנוי וחשבון</span>
+      <div style="background:linear-gradient(180deg,#FFFFFF,#FDFAF4);border:1px solid #ECE7DC;border-radius:18px;overflow:hidden;box-shadow:0 2px 6px rgba(15,42,74,0.04), 0 14px 32px rgba(15,42,74,0.08)">
+        <div style="display:flex;align-items:center;gap:12px;padding:13px 16px">
+          <div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,rgba(224,193,118,0.3),rgba(194,161,91,0.14));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.6)"><svg width="15" height="15" viewBox="0 0 24 24"><polygon points="12,2.6 20.2,16.8 3.8,16.8" style="fill:none;stroke:#A9873F;stroke-width:1.6;stroke-linejoin:round"></polygon><polygon points="12,21.4 3.8,7.2 20.2,7.2" style="fill:none;stroke:#A9873F;stroke-width:1.6;stroke-linejoin:round"></polygon></svg></div>
+          <span style="flex:1;font-size:14.5px;font-weight:500;color:#17273D">ניהול מנוי</span>
+          <span style="font-size:13px;color:#A9873F;font-weight:600">פרימיום</span>
+          <svg width="14" height="14" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" style="fill:none;stroke:#B7BCC7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path></svg>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:13px 16px;border-top:1px solid #F5F1E8">
+          <div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(170deg,#F0F5FC,#E4EDF8);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.8)"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 4v9M8.5 9.5L12 13l3.5-3.5M5 16v3h14v-3" style="fill:none;stroke:#0F2A4A;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"></path></svg></div>
+          <span style="flex:1;font-size:14.5px;font-weight:500;color:#17273D">שחזור רכישות</span>
+          <svg width="14" height="14" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" style="fill:none;stroke:#B7BCC7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path></svg>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:13px 16px;border-top:1px solid #F5F1E8">
+          <div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(170deg,#F0F5FC,#E4EDF8);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.8)"><svg width="16" height="16" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5" style="fill:none;stroke:#0F2A4A;stroke-width:1.5"></rect><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10" style="fill:none;stroke:#0F2A4A;stroke-width:1.5"></path></svg></div>
+          <span style="flex:1;font-size:14.5px;font-weight:500;color:#17273D">פרטיות ותנאי שימוש</span>
+          <svg width="14" height="14" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" style="fill:none;stroke:#B7BCC7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path></svg>
+        </div>
+      </div>
+      <div style="text-align:center;font-size:12px;color:#B7BCC7;margin-top:10px">וְאָהַבְתָ · גרסה 1.0 · נעשה באהבה בירושלים</div>
+    </div>
+  </div>
+  <div style="background:rgba(255,255,255,0.92);border-top:1px solid #ECE7DC;display:flex;padding:10px 10px 26px;box-shadow:0 -10px 30px rgba(15,42,74,0.06)">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+      <svg width="21" height="21" viewBox="0 0 24 24"><path d="M4.5 11l7.5-6.5L19.5 11v8a1 1 0 0 1-1 1h-4.6v-5.6h-3.8V20H5.5a1 1 0 0 1-1-1z" style="fill:none;stroke:#9AA3B2;stroke-width:1.8;stroke-linejoin:round"></path></svg>
+      <span style="font-size:10.5px;font-weight:500;color:#9AA3B2">בית</span>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+      <svg width="21" height="21" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" style="fill:none;stroke:#9AA3B2;stroke-width:1.8"></circle><path d="M12 7.5V12l3 2" style="fill:none;stroke:#9AA3B2;stroke-width:1.8;stroke-linecap:round"></path></svg>
+      <span style="font-size:10.5px;font-weight:500;color:#9AA3B2">זמנים</span>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+      <svg width="21" height="21" viewBox="0 0 24 24"><rect x="10" y="10.5" width="4" height="9.5" rx="1.4" style="fill:none;stroke:#9AA3B2;stroke-width:1.6"></rect><path d="M12 3.4c1.5 1.9 2.3 3 2.3 4.1a2.3 2.3 0 1 1-4.6 0c0-1.1.8-2.2 2.3-4.1z" style="fill:none;stroke:#9AA3B2;stroke-width:1.6;stroke-linejoin:round"></path></svg>
+      <span style="font-size:10.5px;font-weight:500;color:#9AA3B2">שבת וחג</span>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+      <svg width="21" height="21" viewBox="0 0 24 24"><path d="M12 6c-2.1-1.5-5-2-8-2v14c3 0 5.9.5 8 2 2.1-1.5 5-2 8-2V4c-3 0-5.9.5-8 2z" style="fill:none;stroke:#9AA3B2;stroke-width:1.6;stroke-linejoin:round"></path><path d="M12 6v14" style="fill:none;stroke:#9AA3B2;stroke-width:1.6"></path></svg>
+      <span style="font-size:10.5px;font-weight:500;color:#9AA3B2">תוכן</span>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+      <svg width="21" height="21" viewBox="0 0 24 24"><path d="M4 7.5h16M4 12h16M4 16.5h16" style="fill:none;stroke:#0F2A4A;stroke-width:1.8;stroke-linecap:round"></path><circle cx="9" cy="7.5" r="2" style="fill:#FAF8F4;stroke:#0F2A4A;stroke-width:1.8"></circle><circle cx="15" cy="12" r="2" style="fill:#FAF8F4;stroke:#0F2A4A;stroke-width:1.8"></circle><circle cx="7.5" cy="16.5" r="2" style="fill:#FAF8F4;stroke:#0F2A4A;stroke-width:1.8"></circle></svg>
+      <span style="font-size:10.5px;font-weight:700;color:#0F2A4A">הגדרות</span>
+      <div style="width:4px;height:4px;border-radius:50%;background:#C2A15B"></div>
+    </div>
+  </div>
+</div>
+</x-import>
+</div>
+</div>
+
+<p class="dv-next">אפשר להמשיך: «וריאציה כהה של <a class="dv-oid" href="#2m">2m</a>» · «לוגו/סמל אחר ל־<a class="dv-oid" href="#2a">2a</a>» · «חברו הכול לפרוטוטייפ אינטראקטיבי»</p>
+</section>
+
+</x-dc>
+</body>
+</html>
